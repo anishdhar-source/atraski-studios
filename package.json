@@ -1,0 +1,21 @@
+{
+  "name": "atraski-studios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Atraski Studios website: showreel, production booking and studio partner applications, stored in MongoDB.",
+  "type": "module",
+  "main": "server.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smoke.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "mongodb": "^6.10.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.2"
+  }
+}
