@@ -301,6 +301,8 @@ body[data-v=about] .mini{display:none}
 </style>
 </head>
 <body>
+<form name="booking" data-netlify="true" netlify-honeypot="website" hidden><input name="website"><input name="name"><input name="brand"><input name="phone"><input name="date"><input name="production"><input name="estimate"><textarea name="summary"></textarea></form>
+<form name="partner" data-netlify="true" netlify-honeypot="website" hidden><input name="website"><input name="studio"><input name="city"><input name="sets"><input name="area"><input name="phone"><input name="link"></form>
 <div class="leader" id="leader" role="presentation"><div class="dial"><i class="h"></i><i class="v"></i><b id="lnum">3</b></div><div class="lt"><img src="img/atraski-logo.png" alt="Atraski" style="height:15px;width:auto;opacity:.75"><button type="button" id="lskip">Skip</button></div></div>
 <div class="cur" id="cur" aria-hidden="true"><span>View</span></div>
 <div class="grain" aria-hidden="true"></div>
@@ -578,7 +580,9 @@ function render(){ADD.forEach(a=>$('#q-'+a.id).textContent=state.add[a.id]||0);c
 $('#of').addEventListener('change',e=>{const t=e.target;if(t.name==='type'){applyPreset(t.value);return}if(t.name==='set'){t.checked?state.sets.add(t.value):state.sets.delete(t.value)}if(t.name==='dur')state.dur=t.value;render()});
 $('#of').addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('o-'))render()});
 /* save booking to the server (MongoDB); WhatsApp stays as a backup */
-const api=async(url,body)=>{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(_){}if(!r.ok||!j.ok)throw new Error(j.error||'offline');return j};
+const nform=async(name,data)=>{const r=await fetch('/',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':name,...Object.fromEntries(Object.entries(data).map(([k,v])=>[k,typeof v==='string'?v:String(v)]))}).toString()});if(!r.ok)throw new Error('offline');return{ok:true,ref:(name==='booking'?'AS-':'SP-')+Date.now().toString(36).toUpperCase().slice(-6)}};
+const api=async(url,body)=>{try{return await apiCore(url,body)}catch(e){if(e.message!=='offline'&&e.message!=='nf')throw e;const n=url.includes('partner')?'partner':'booking';const keys=n==='booking'?['website','name','brand','phone','date','production','estimate','summary']:['website','studio','city','sets','area','phone','link'];return nform(n,Object.fromEntries(keys.map(k=>[k,body[k]??''])))}};
+const apiCore=async(url,body)=>{let r;try{r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})}catch(_){throw new Error('offline')}let j=null;try{j=await r.json()}catch(_){}if(!j)throw new Error('nf');if(!r.ok||!j.ok)throw new Error(j.error||'offline');return j};
 $('#of').addEventListener('submit',async e=>{e.preventDefault();const btn=$('#obook'),t=$('#toast'),v=id=>$(id).value.trim();
  if(!v('#o-name')||!v('#o-phone')){t.textContent='Add your name and number so we can confirm the slot.';return}
  const T=TYPES.find(x=>x.id===state.type);btn.disabled=true;btn.textContent='Sending…';
