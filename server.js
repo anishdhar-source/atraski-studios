@@ -51,6 +51,7 @@ const phoneOk = p => /^[+\d][\d\s-]{6,18}$/.test(p);
 const ref = prefix => `${prefix}-${new Date().toISOString().slice(2, 10).replace(/-/g, '')}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
 
 app.get('/api/health', async (req, res) => {
+  if (!db) return res.status(503).json({ ok: false, db: 'connecting', error: lastDbError ? lastDbError.slice(0, 160) : undefined });
   try { await db.command({ ping: 1 }); res.json({ ok: true, db: 'up' }); }
   catch { res.status(503).json({ ok: false, db: 'down' }); }
 });
@@ -75,6 +76,7 @@ app.post('/api/bookings', rateLimit, async (req, res) => {
   doc.status = 'new';
   doc.createdAt = new Date();
   doc.source = { ip: req.ip, ua: str(req.get('user-agent'), 300) };
+  if (!db) return res.status(503).json({ ok: false, error: 'Could not save right now. Please send it on WhatsApp.' });
   try { await db.collection('bookings').insertOne(doc); res.status(201).json({ ok: true, ref: doc.ref }); }
   catch (e) { console.error('booking insert failed', e); res.status(500).json({ ok: false, error: 'Could not save right now. Please send it on WhatsApp.' }); }
 });
@@ -88,6 +90,7 @@ app.post('/api/partners', rateLimit, async (req, res) => {
   };
   if (!doc.studio || !phoneOk(doc.phone)) return res.status(400).json({ ok: false, error: 'Add the studio name and a valid phone number.' });
   doc.ref = ref('SP'); doc.status = 'new'; doc.createdAt = new Date();
+  if (!db) return res.status(503).json({ ok: false, error: 'Could not save right now. Please send it on WhatsApp.' });
   try { await db.collection('partners').insertOne(doc); res.status(201).json({ ok: true, ref: doc.ref }); }
   catch (e) { console.error('partner insert failed', e); res.status(500).json({ ok: false, error: 'Could not save right now. Please apply on WhatsApp.' }); }
 });
@@ -101,6 +104,7 @@ function admin(req, res, next) {
 }
 for (const c of ['bookings', 'partners']) {
   app.get(`/api/admin/${c}`, admin, async (req, res) => {
+    if (!db) return res.status(503).json({ ok: false, error: 'database not connected' });
     const items = await db.collection(c).find({}, { projection: { source: 0 } }).sort({ createdAt: -1 }).limit(200).toArray();
     res.json({ ok: true, items });
   });
@@ -118,14 +122,27 @@ app.use(express.static(path.join(__dirname, 'public'), {
 }));
 app.use((req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
-async function start() {
-  await client.connect();
-  db = client.db(DB_NAME);
-  await Promise.all([
-    db.collection('bookings').createIndex({ createdAt: -1 }),
-    db.collection('bookings').createIndex({ ref: 1 }, { unique: true }),
-    db.collection('partners').createIndex({ createdAt: -1 }),
-  ]);
-  app.listen(PORT, () => console.log(`Atraski Studios running on port ${PORT}`));
+// Serve the site at once; connect to MongoDB in the background and keep retrying,
+// so a database outage never takes the whole site down.
+let lastDbError = '';
+async function connectDb(attempt = 1) {
+  try {
+    await client.connect();
+    const d = client.db(DB_NAME);
+    await Promise.all([
+      d.collection('bookings').createIndex({ createdAt: -1 }),
+      d.collection('bookings').createIndex({ ref: 1 }, { unique: true }),
+      d.collection('partners').createIndex({ createdAt: -1 }),
+    ]);
+    db = d;
+    lastDbError = '';
+    console.log('MongoDB connected');
+  } catch (e) {
+    lastDbError = e.message;
+    const wait = Math.min(60, 5 * attempt);
+    console.error(`MongoDB connect failed (attempt ${attempt}): ${e.message}. Retrying in ${wait}s`);
+    setTimeout(() => connectDb(attempt + 1), wait * 1000);
+  }
 }
-start().catch(e => { console.error('Startup failed:', e.message); process.exit(1); });
+app.listen(PORT, () => console.log(`Atraski Studios running on port ${PORT}`));
+connectDb();

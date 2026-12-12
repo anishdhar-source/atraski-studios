@@ -13,7 +13,9 @@ const post = (p, body) => fetch(base + p, { method: 'POST', headers: { 'content-
 try {
   let r = await fetch(base + '/'); assert.equal(r.status, 200); assert.match(await r.text(), /Atraski Studios/);
   r = await fetch(base + '/vid/pour.mp4'); assert.equal(r.status, 200);
-  r = await fetch(base + '/api/health'); assert.deepEqual(await r.json(), { ok: true, db: 'up' });
+  // The site serves before MongoDB connects; wait for the database to come up.
+  for (let i = 0; i < 50; i++) { r = await fetch(base + '/api/health'); if (r.status === 200) break; await new Promise(z => setTimeout(z, 200)); }
+  assert.deepEqual(await r.json(), { ok: true, db: 'up' });
   r = await post('/api/bookings', { name: 'Test', phone: '12' }); assert.equal(r.status, 400);
   r = await post('/api/bookings', { name: 'Riya', brand: 'Test Co', phone: '+91 98100 00000', date: '2027-01-10', production: 'Catalogue Day', estimate: 41800, lines: [{ item: 'Cyclorama set · 8 hrs', amount: 20000 }] });
   assert.equal(r.status, 201); const { ref } = await r.json(); assert.match(ref, /^AS-\d{6}-[0-9A-F]{4}$/);
