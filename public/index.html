@@ -101,20 +101,27 @@ button{font:inherit;color:inherit}
 @media(max-width:860px){.pdet{grid-template-columns:1fr}}
 
 /* sets */
-.sets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0}
-.sets .big{position:relative;min-height:640px;overflow:hidden;background:#0d0d0d}
-.sets .big .fr{position:absolute;inset:0;opacity:0;transition:opacity .6s}.sets .big .fr.on{opacity:1}
-.sets .big img{width:100%;height:100%;object-fit:cover}
-.sets .big::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 40%)}
-.sets .big .cap{position:absolute;left:20px;bottom:20px;z-index:2}
-.slist{display:flex;flex-direction:column;justify-content:center;padding:10px max(5vw,18px) 10px clamp(18px,3vw,48px)}
-.slist button{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.slist button .W{font-size:clamp(28px,3.7vw,58px);color:#3d3d3d;transition:color .3s}
-.slist button[aria-selected=true] .W,.slist button:hover .W{color:#fff}
-.slist button .cap{color:var(--mute);text-align:right}
-.slist button:focus-visible{outline:2px solid #fff}
-.slist p{color:#b3b3b3;margin:22px 0 0;max-width:46ch;min-height:3em}
-@media(max-width:860px){.sets{grid-template-columns:1fr}.sets .big{min-height:440px}.slist{padding:10px max(5vw,18px)}}
+.jump{display:flex;flex-wrap:wrap;gap:8px;padding:clamp(28px,4vw,48px) max(5vw,18px) 0}
+.jump a{border:1px solid #333;border-radius:999px;padding:11px 18px;font-size:13px;font-weight:600;text-decoration:none;color:#fff}
+.jump a:hover{border-color:#fff}
+.setx{padding:clamp(56px,8vw,120px) max(5vw,18px) 0;scroll-margin-top:0}
+.setx .hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(22px,3vw,40px)}
+.setx h3{font-size:clamp(40px,6.4vw,96px);line-height:.95;margin:0}
+.setx .hd .cap{color:var(--mute);margin:0 0 12px}
+.setx .hd p.d{color:#b3b3b3;margin:0 0 18px;max-width:48ch}
+.setx .act{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.setx .act span{color:var(--mute);font-size:14px}
+.prow{display:flex;gap:6px;margin-bottom:6px}
+.prow button{all:unset;cursor:pointer;display:block;min-width:0;overflow:hidden;background:#0d0d0d}
+.prow button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.prow img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--e)}
+@media(hover:hover){.prow button:hover img{transform:scale(1.03)}}
+@media(max-width:700px){.setx .hd{grid-template-columns:1fr}.prow{flex-wrap:wrap}.prow button{flex:1 1 calc(50% - 3px)!important;aspect-ratio:4/5!important}.prow button.wide,.prow button:only-child{flex-basis:100%!important}.prow button.wide{aspect-ratio:4/3!important}}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.picks .opt span{border-radius:4px;padding:0;overflow:hidden;min-height:0;justify-content:flex-start}
+.picks .opt img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.picks .opt b{padding:10px 12px 2px;font-weight:600}
+.picks .opt small{padding:0 12px 11px}
 
 /* produce */
 .prod{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
@@ -298,6 +305,7 @@ body[data-v=about] .mini{display:none}
  .t .tc{display:block;position:static;max-width:none;transform:none;padding:9px 2px 0;font-size:10.5px}
  .t.cta{min-height:160px;padding:18px}
 }
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -319,31 +327,30 @@ body[data-v=about] .mini{display:none}
   <div data-view="studio">
   <section class="screen" id="studio" style="padding-bottom:0">
     <div class="wrap">
-      <div class="kick"><h2 class="W">The studio</h2><p>Sets in Noida, Delhi, Kolkata and Mumbai, run by our own team from booking to wrap. Pick a set, or tell us the look and we choose.</p></div>
+      <div class="kick"><h2 class="W">The studio</h2><p>Our sets are in Noida, run by our own team from booking to wrap. Shooting in another city? <a href="#produce" id="enqGo" style="color:#fff;text-decoration:underline">Send a production enquiry</a>.</p></div>
     </div>
   <section class="stats" aria-label="In numbers">
     <div class="stat"><b data-to="151" data-suf="+">151+</b><span>Projects shot on our sets</span></div>
     <div class="stat"><b data-to="25" data-suf="k">25k</b><span>Photos delivered</span></div>
-    <div class="stat"><b data-to="5" data-suf="">5</b><span>Shoot sets</span></div>
+    <div class="stat"><b data-to="7" data-suf="">7</b><span>Set looks</span></div>
     <div class="stat"><b data-to="3" data-suf="">3</b><span>Partners, one call sheet</span></div>
   </section>
-    <div class="sets">
-      <div class="big" id="setPic" aria-live="polite"></div>
-      <div class="slist" role="tablist" aria-label="Sets" id="setList"></div>
-    </div>
+    <nav class="jump" id="jump" aria-label="Sets"></nav>
+    <div id="setAll"></div>
   </section>
   </div>
 
   <div data-view="produce">
   <section class="screen" id="produce">
     <div class="wrap">
-      <div class="kick"><h2 class="W">Book a<br>production</h2><p>Tell us what you need to shoot. The estimate updates as you go. Book it here and we confirm the slot and the final quote within the hour, in studio hours.</p></div>
+      <div class="kick"><h2 class="W">Book a<br>production</h2><p>Tell us what you need to shoot. Our sets are in Noida, and the estimate updates as you go. For any other city, send an enquiry and we reply with a plan and a quote.</p></div>
       <div class="prod">
         <form id="of" novalidate>
-          <div class="step"><h3><b>1</b>The production</h3><div class="opts" id="f-type"></div></div>
-          <div class="step"><h3><b>2</b>Sets and time</h3><div class="opts" id="f-sets" style="margin-bottom:10px"></div><div class="opts" id="f-dur"></div></div>
-          <div class="step"><h3><b>3</b>Crew, talent, post</h3><div class="qg" id="f-add"></div></div>
-          <div class="step"><h3><b>4</b>You</h3>
+          <div class="step"><h3><b>1</b>Where</h3><div class="opts" id="f-city"></div><div class="fields" id="f-other" style="margin-top:12px" hidden><label class="full">Which city?<input type="text" id="o-city" maxlength="60" autocomplete="address-level2"></label></div></div>
+          <div class="step"><h3><b>2</b>The production</h3><div class="opts" id="f-type"></div></div>
+          <div class="step"><h3><b>3</b><span id="s-time">Sets and time</span></h3><p class="fine" id="noset" style="margin:0 0 12px" hidden>Our sets are in Noida only. For this city, tell us what you need and we will plan the production with you.</p><div class="picks" id="f-sets" style="margin-bottom:10px"></div><div class="opts" id="f-dur"></div></div>
+          <div class="step"><h3><b>4</b>Crew, talent, post</h3><div class="qg" id="f-add"></div></div>
+          <div class="step"><h3><b>5</b>You</h3>
             <div class="fields">
               <label>Name<input type="text" id="o-name" autocomplete="name"></label>
               <label>Brand<input type="text" id="o-brand" autocomplete="organization"></label>
@@ -358,7 +365,7 @@ body[data-v=about] .mini{display:none}
           <div class="bd">
             <div id="cs-lines"></div>
             <div class="tot"><span class="cap">Estimate</span><b id="cs-total">₹0</b></div>
-            <p class="fine">Sample rates before GST, for planning only. The studio team sends your final quote. A 50% advance confirms the slot.</p>
+            <p class="fine" id="cs-fine">Sample rates before GST, for planning only. The studio team sends your final quote. A 50% advance confirms the slot.</p>
             <input type="text" name="website" form="of" id="o-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
             <div class="acts"><button class="btn" type="submit" form="of" id="obook">Book this shoot</button><a class="btn gh" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn gh" type="button" id="copy">Copy</button></div>
             <div class="toast" id="toast" role="status"></div>
@@ -383,7 +390,7 @@ body[data-v=about] .mini{display:none}
     </div>
   </section>
   <section class="screen" style="border-top:0;padding-top:0"><div class="wrap">
-      <div class="kick" style="margin-bottom:24px"><p class="cap" style="color:var(--mute)">Where we shoot</p><p>Our own sets in four cities. In the rest, we are looking for one partner studio each.</p></div>
+      <div class="kick" style="margin-bottom:24px"><p class="cap" style="color:var(--mute)">Where we shoot</p><p>Our sets are in Noida. For a shoot in any other city, send us a production enquiry.</p></div>
       <div class="cities" id="cities"></div>
       <div class="own">
         <div>
@@ -423,7 +430,7 @@ body[data-v=about] .mini{display:none}
 </footer>
   </div>
 </main>
-<p class="mini cap"><span>© 2026 Atraski Studios</span><span>Noida · Delhi · Kolkata · Mumbai · Mon to Sat, 10 to 6</span></p>
+<p class="mini cap"><span>© 2026 Atraski Studios</span><span>Sets in Noida · Production enquiries elsewhere · Mon to Sat, 10 to 6</span></p>
 
 <dialog id="lb" aria-label="Project">
   <button class="x" type="button" id="lbx" aria-label="Close">✕</button>
@@ -461,28 +468,32 @@ const WORK=[
 ];
 const PARTNERS=[
  {n:'Azure Pictures',r:'Production partner',c:'India\'s metros',img:'az3c.jpg',d:'A production house working across India\'s largest metros, handling creative, casting and production for brand films, campaigns and series.',l:['Brand films and ad films','Casting and talent','Short-form series for StoryTV and VerticalTV']},
- {n:'Asind Studio',r:'Partner studio',c:'Sector 80, Noida',img:'1972.jpg',d:'A five-set shoot studio and a collective of photographers and retouchers. Our first studio collaboration, run by Atraski from booking to execution.',l:['Cyclorama, lifestyle, heritage, kitchen, podcast','Photography and retouching','151+ projects, 25k photos delivered']},
+ {n:'Asind Studio',r:'Partner studio',c:'Sector 80, Noida',img:'1972.jpg',d:'A shoot studio with seven set looks, and a collective of photographers and retouchers. Our first studio collaboration, run by Atraski from booking to execution.',l:['Rustic plaster, arch steps, blue wall, sand garden, niche wall, bedroom, white corner','Photography and retouching','151+ projects, 25k photos delivered']},
  {n:'At Buzz',r:'Creative agency',c:'Delhi · Kolkata',img:'ab-kaftan.jpg',d:'Atraski\'s creative, social and performance agency. It plans the content, and our productions make it.',l:['Concepts and content calendars','Social media and ads','Edits and post']}
 ];
+/* one entry per real set; ph = rows of [photo, width/height] so each row fills the page without cropping */
 const SETS=[
- {id:'cyc',n:'Cyclorama',k:'Infinity wall',rate:2500,img:'0024.jpg',d:'A seamless curved wall for catalogue, fashion and product. No corners, no horizon line.'},
- {id:'life',n:'Lifestyle',k:'Textured plaster',rate:1800,img:'0040.jpg',d:'Hand-finished plaster, cane chairs and dried grass in warm light. Built for fashion and lifestyle stories.'},
- {id:'her',n:'Heritage',k:'Ethnic and bridal',rate:1800,img:'1972.jpg',d:'Arches and soft niches for sarees, lehengas, jewellery and festive campaigns.'},
- {id:'kit',n:'Kitchen',k:'Food and F&B',rate:2000,img:'product.jpg',d:'A working counter with tiles, wood and props for recipe videos and F&B packshots.'},
- {id:'pod',n:'Podcast',k:'Talk and founder',rate:1500,img:'vignette.jpg',d:'A treated two-to-four seat bay with multicam angles for founder series and interviews.'}
+ {id:'rustic',n:'Rustic Plaster',k:'Fashion and ethnic',rate:1500,d:'Hand-textured cream walls, a low plaster ledge, dried grass and a timber deck, with cane chairs and a wooden stool to work with.',ph:[[['s-rustic-1.jpg',1.333],['s-rustic-2.jpg',1.123]],[['s-rustic-3.jpg',.798],['s-rustic-4.jpg',.667],['s-rustic-5.jpg',.735]],[['s-rustic-6.jpg',.812],['s-rustic-7.jpg',.667],['s-rustic-8.jpg',.75]]]},
+ {id:'steps',n:'Arch Steps',k:'Occasion and menswear',rate:1500,d:'Curved, wood-edged steps rising to an arched niche with brass wall lamps and built-in seating.',ph:[[['s-steps-1.jpg',.562],['s-steps-2.jpg',.851],['s-steps-3.jpg',.621]]]},
+ {id:'blue',n:'Blue Wall',k:'Colour and festive',rate:1500,d:'A deep-to-pale blue wall with glazed blue pots, bare branches and tall green leaves. Shoot inside it, or through the white window frame.',ph:[[['s-blue-1.jpg',.846],['s-blue-2.jpg',.821]],[['s-blue-3.jpg',.755],['s-blue-4.jpg',.807]]]},
+ {id:'sand',n:'Sand Garden',k:'Gowns and resort',rate:1500,d:'White steps between beds of sand, rock and driftwood, with sheer curtains over tall windows for soft daylight.',ph:[[['s-sand-1.jpg',.75],['s-sand-2.jpg',.741]]]},
+ {id:'niche',n:'Niche Wall',k:'Interviews and lifestyle',rate:1500,d:'A white wall of rounded alcoves to dress with lamps, vases and flowers. Set it with two chairs for a conversation, or a sofa for lifestyle.',ph:[[['s-niche-1.jpg',.563],['s-niche-2.jpg',.695],['s-niche-3.jpg',.75]]]},
+ {id:'bed',n:'Bedroom',k:'Home and bedding',rate:1500,d:'A wood and cane bed, side tables and soft linen, dressed plain or in colour. For bedding, home décor and sleepwear.',ph:[[['s-bed-1.jpg',.637],['s-bed-2.jpg',.889],['vignette.jpg',.807]]]},
+ {id:'white',n:'White Corner',k:'Catalogue and product',rate:1500,d:'A clean white corner with a pale floor and a cut-out window. The simple one, for catalogue and product.',ph:[[['s-white-1.jpg',.804]]]}
 ];
+const pics=s=>s.ph.flat().map(p=>p[0]);
 const TYPES=[
- {id:'cat',n:'Catalogue Day',s:'E-com stills',sets:['cyc','life'],dur:'full',add:{ph:1,model:1,mua:1,stills:60}},
- {id:'fest',n:'Festive Campaign',s:'Stills and reels',sets:['her','life'],dur:'full',add:{ph:1,vid:1,model:2,mua:1,sty:1,reels:4,stills:30}},
- {id:'food',n:'Food Story',s:'Recipes and F&B',sets:['kit'],dur:'half',add:{ph:1,vid:1,reels:3,stills:20}},
- {id:'found',n:'Founder Series',s:'Podcast and interviews',sets:['pod'],dur:'half',add:{vid:1,mua:1,reels:6}},
- {id:'creator',n:'Creator Pack',s:'Content day',sets:['life'],dur:'half',add:{reels:4}},
- {id:'product',n:'Product Shoot',s:'Packshots',sets:['cyc'],dur:'half',add:{ph:1,stills:30}},
+ {id:'cat',n:'Catalogue Day',s:'E-com stills',sets:['white','rustic'],dur:'full',add:{ph:1,model:1,mua:1,stills:60}},
+ {id:'fest',n:'Festive Campaign',s:'Stills and reels',sets:['steps','rustic'],dur:'full',add:{ph:1,vid:1,model:2,mua:1,sty:1,reels:4,stills:30}},
+ {id:'food',n:'Food Story',s:'F&B stills and reels',sets:['white'],dur:'half',add:{ph:1,vid:1,reels:3,stills:20}},
+ {id:'found',n:'Founder Series',s:'Interviews and reels',sets:['niche'],dur:'half',add:{vid:1,mua:1,reels:6}},
+ {id:'creator',n:'Creator Pack',s:'Content day',sets:['blue'],dur:'half',add:{reels:4}},
+ {id:'product',n:'Product Shoot',s:'Packshots',sets:['white'],dur:'half',add:{ph:1,stills:30}},
  {id:'custom',n:'Brand Film',s:'Concept to final cut',sets:[],dur:'full',add:{}}
 ];
 const DUR=[{id:'half',n:'Half day',s:'4 hours',h:4,f:1},{id:'full',n:'Full day',s:'8 hours, 10% off',h:8,f:.9}];
 const ADD=[{id:'ph',n:'Photographer',u:'per day',r:8000,day:1},{id:'vid',n:'Videographer',u:'per day',r:10000,day:1},{id:'model',n:'Models',u:'per model, per day',r:6000,day:1},{id:'mua',n:'Hair and makeup',u:'per day',r:5000,day:1},{id:'sty',n:'Stylist',u:'per day',r:5000,day:1},{id:'stills',n:'Retouched stills',u:'per image',r:250,step:10},{id:'reels',n:'Edited reels',u:'per reel',r:1500}];
-const CITIES=[{c:'Noida',t:'Set live',st:'live'},{c:'Delhi',t:'Set live',st:'live'},{c:'Kolkata',t:'Set live',st:'live'},{c:'Mumbai',t:'Set live',st:'live'},{c:'Bengaluru',t:'Collaboration open'},{c:'Hyderabad',t:'Collaboration open'},{c:'Pune',t:'Collaboration open'},{c:'Chennai',t:'Collaboration open'}];
+const CITIES=[{c:'Noida',t:'Sets live',st:'live'},...['Delhi','Kolkata','Mumbai','Bengaluru','Hyderabad','Pune','Chennai'].map(c=>({c,t:'Production enquiry'}))];
 const BRANDS=['Bath Alchemy','Defence Bakery','Zokrypt','Kozu','The Pant Project','StoryTV','VerticalTV','Shein','Zerqo','B Sirkar Jewellers','Mio Amore','YouGlo','Bonn','Mespee'];
 
 const media=(w,alt)=>w.tri&&typeof w.tri[0]==='object'?`<div class="fr on vf tri">${w.tri.map(x=>`<video data-src="${x.v}" poster="${I(x.p)}" muted loop playsinline preload="metadata" aria-hidden="true"></video>`).join('')}</div>`:w.tri&&!w.vid?`<div class="fr on vf tri">${w.tri.map(f=>`<img src="${I(f)}" alt="">`).join('')}</div>`:w.tri?`<div class="fr on vf tri">${w.tri.map(t=>`<video data-src="${w.vid}" muted loop playsinline preload="metadata" data-t0="${t}" aria-hidden="true"></video>`).join('')}</div>`:w.vid?`<div class="fr on vf"><video data-src="${w.vid}" poster="${I(w.fr[0])}" muted loop playsinline preload="metadata" aria-label="${esc(alt)}"${w.t0?` data-t0="${w.t0}"`:''}></video></div>`:frames(w.fr,alt);
@@ -517,26 +528,34 @@ $('#work').addEventListener('click',e=>{const t=e.target.closest('.t');if(!t)ret
 
 /* lightbox */
 const lb=$('#lb');let lbTimer,cur=0;const projects=WORK.filter(w=>!w.welcome&&!w.cta);
-function openLB(id){cur=projects.findIndex(p=>p.id===id);paintLB();if(!lb.open)lb.showModal();document.body.style.overflow='hidden'}
-function paintLB(){const p=projects[cur];clearInterval(lbTimer);
+function openLB(id){setView=null;cur=projects.findIndex(p=>p.id===id);paintLB();if(!lb.open)lb.showModal();document.body.style.overflow='hidden'}
+let setView=null;
+function openSet(id,k){setView={s:SETS.find(x=>x.id===id),k};paintLB();if(!lb.open)lb.showModal();document.body.style.overflow='hidden'}
+const step=d=>{if(setView){const n=pics(setView.s).length;setView.k=(setView.k+d+n)%n}else cur=(cur+d+projects.length)%projects.length;paintLB()};
+function paintSet(){const {s,k}=setView,a=pics(s);$('#lbm').classList.remove('lo');
+ $('#lbm').innerHTML=`<div class="fr on"><img src="${I(a[k])}" alt="${esc(s.n)} set, photo ${k+1}"></div>`;
+ $('#lbi').innerHTML=`<p class="cap" style="color:var(--mute)">${esc(s.k)}</p><h2 class="W">${esc(s.n)}</h2><p>${esc(s.d)}</p><dl><dt>Where</dt><dd>Sector 80, Noida</dd><dt>Rate</dt><dd>From ${inr(s.rate)}/hr, sample rate</dd><dt>Photo</dt><dd>${k+1} of ${a.length}</dd></dl><button class="btn" type="button" id="lbgo">Book this set</button><div class="nav"${a.length<2?' hidden':''}><button class="btn gh" type="button" id="lbp" aria-label="Previous photo">←</button><button class="btn gh" type="button" id="lbn" aria-label="Next photo">→</button></div>`;
+ $('#lbp').onclick=()=>step(-1);$('#lbn').onclick=()=>step(1);
+ $('#lbgo').onclick=()=>{closeLB();bookSet(s.id);location.hash='#produce'}}
+function paintLB(){clearInterval(lbTimer);if(setView){paintSet();return}const p=projects[cur];
  $('#lbm').innerHTML=p.vid?`<div class="fr on"><video data-src="${p.vid}" poster="${I(p.fr[0])}" muted loop playsinline autoplay aria-label="${esc(p.client+' '+p.title)}"></video></div>`:frames(p.fr,p.client+' '+p.title);
  $('#lbm').classList.toggle('lo',!!p.lo);
  {const lv=$('#lbm video');if(lv){prep(lv);getBlob(p.vid).then(u=>{lv.src=u;const q=lv.play();if(q)q.catch(()=>{})})}}
  const fr=$$('#lbm .fr');if(fr.length>1&&!reduce){let k=0;lbTimer=setInterval(()=>{fr[k].classList.remove('on');k=(k+1)%fr.length;fr[k].classList.add('on')},2800)}
  $('#lbi').innerHTML=`<p class="cap" style="color:var(--mute)">${esc(p.type)}</p><h2 class="W">${esc(p.client)}<br>${esc(p.title)}</h2><p>${esc(p.d)}</p><dl><dt>Client</dt><dd>${esc(p.client)}</dd><dt>Credit</dt><dd>${esc(p.made)}</dd><dt>By</dt><dd>${esc(p.by)}</dd></dl><button class="btn" type="button" id="lbgo">Book a shoot like this</button><div class="nav"><button class="btn gh" type="button" id="lbp" aria-label="Previous project">←</button><button class="btn gh" type="button" id="lbn" aria-label="Next project">→</button></div>`;
- $('#lbp').onclick=()=>{cur=(cur-1+projects.length)%projects.length;paintLB()};$('#lbn').onclick=()=>{cur=(cur+1)%projects.length;paintLB()};
+ $('#lbp').onclick=()=>step(-1);$('#lbn').onclick=()=>step(1);
  $('#lbgo').onclick=()=>{closeLB();applyPreset(p.preset);location.hash='#produce'}}
 function closeLB(){clearInterval(lbTimer);$$('#lbm video').forEach(v=>v.pause());if(lb.open)lb.close();document.body.style.overflow=''}
 $('#lbx').onclick=closeLB;lb.addEventListener('close',()=>{clearInterval(lbTimer);document.body.style.overflow=''});
-lb.addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;if(e.key==='ArrowRight'){cur=(cur+1)%projects.length;paintLB()}if(e.key==='ArrowLeft'){cur=(cur-1+projects.length)%projects.length;paintLB()}});
+lb.addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
 /* pages */
 const VIEWS=['work','studio','produce','about'];
-const route=()=>{let h=location.hash.slice(1)||'work',v=h.startsWith('pd-')?'about':h;if(!VIEWS.includes(v))v='work';
+const route=()=>{let h=location.hash.slice(1)||'work',v=h.startsWith('pd-')?'about':h.startsWith('set-')?'studio':h;if(!VIEWS.includes(v))v='work';
  const changed=document.body.dataset.v!==v;document.body.dataset.v=v;const ce=document.getElementById('cur');if(ce)ce.className='cur';
  $$('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===v));
  document.title=v==='work'?'Atraski Studios':`${({studio:'Studio',produce:'Book a shoot',about:'About'})[v]} · Atraski Studios`;
- requestAnimationFrame(()=>{if(h.startsWith('pd-')){const el=document.getElementById(h);el&&el.scrollIntoView()}else if(changed||h===v)scrollTo(0,0)})};
+ requestAnimationFrame(()=>{if(/^(pd|set)-/.test(h)){const el=document.getElementById(h);el&&el.scrollIntoView()}else if(changed||h===v)scrollTo(0,0)})};
 addEventListener('hashchange',()=>{route();if(typeof kick==='function')setTimeout(kick,50)});route();
 
 /* city menu */
@@ -549,48 +568,58 @@ $$('#roster .ro').forEach(r=>{r.addEventListener('mouseenter',()=>{fol.innerHTML
 addEventListener('mousemove',e=>{if(fol.classList.contains('on')){fol.style.left=e.clientX+'px';fol.style.top=e.clientY+'px'}},{passive:true});
 
 /* sets */
-$('#setPic').innerHTML=SETS.map((s,i)=>`<div class="fr${i===1?' on':''}"><img src="${I(s.img)}" alt="${esc(s.n)} set" loading="lazy"></div>`).join('')+`<p class="cap" id="setCap"></p>`;
-$('#setList').innerHTML=SETS.map(s=>`<button role="tab" aria-selected="false" data-id="${s.id}"><span class="W">${esc(s.n)}</span><span class="cap">${esc(s.k)}<br>from ${inr(s.rate)}/hr</span></button>`).join('')+`<p id="setD"></p><div class="acts" style="margin-top:16px"><a class="btn" href="#produce" id="setGo">Book this set</a></div>`;
-const showSet=i=>{$$('#setList button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));$$('#setPic .fr').forEach((f,j)=>f.classList.toggle('on',i===j));$('#setD').textContent=SETS[i].d;$('#setCap').textContent=SETS[i].n+' set';$('#setGo').dataset.id=SETS[i].id};
-$$('#setList button').forEach((b,i)=>{b.onclick=()=>showSet(i);b.onmouseenter=()=>{if(matchMedia('(hover:hover)').matches)showSet(i)};b.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=(i+(e.key==='ArrowDown'?1:-1)+SETS.length)%SETS.length;showSet(n);$$('#setList button')[n].focus()}}});
-showSet(1);
+$('#jump').innerHTML=SETS.map(s=>`<a href="#set-${s.id}">${esc(s.n)}</a>`).join('');
+$('#setAll').innerHTML=SETS.map(s=>{let k=0;return `<section class="setx" id="set-${s.id}" aria-label="${esc(s.n)} set"><div class="hd"><div><p class="cap">${esc(s.k)}</p><h3 class="W">${esc(s.n)}</h3></div><div><p class="d">${esc(s.d)}</p><div class="act"><a class="btn" href="#produce" data-book="${s.id}">Book this set</a><span>From ${inr(s.rate)}/hr, sample rate</span></div></div></div>${s.ph.map(r=>`<div class="prow" style="max-width:${Math.round(r.reduce((t,p)=>t+p[1],0)*700)}px">${r.map(([f,ar])=>`<button type="button" class="${ar>1?'wide':''}" style="flex:${ar} 1 0;aspect-ratio:${ar}" data-set="${s.id}" data-k="${k++}" aria-label="Open photo ${k} of the ${esc(s.n)} set"><img src="${I(f)}" alt="${esc(s.n)} set, photo ${k}" loading="lazy"></button>`).join('')}</div>`).join('')}</section>`}).join('');
+$('#setAll').addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(b)openSet(b.dataset.set,+b.dataset.k)});
+
 
 /* order builder */
-const state={type:'cat',sets:new Set(),dur:'full',add:{}};
+const state={city:'Noida',type:'cat',sets:new Set(),dur:'full',add:{}};
 const preset=t=>({type:t.id,sets:new Set(t.sets),dur:t.dur,add:{...t.add}});
 const dayR=(a,q)=>a.day?q*a.r*(state.dur==='half'?.6:1):q*a.r;
+/* sets exist in Noida only; every other city is a production enquiry with no set and no price */
+const PLACES=[['Noida','Book our sets'],['Delhi','Enquiry'],['Kolkata','Enquiry'],['Mumbai','Enquiry'],['Other','Another city']];
+const enq=()=>state.city!=='Noida';
+const cityName=()=>state.city==='Other'?$('#o-city').value.trim()||'Another city':state.city;
+$('#f-city').innerHTML=PLACES.map(([c,s])=>`<label class="opt"><input type="radio" name="city" value="${c}"><span>${c==='Other'?s:c}<small>${c==='Other'?'Enquiry':s}</small></span></label>`).join('');
 $('#f-type').innerHTML=TYPES.map(t=>`<label class="opt"><input type="radio" name="type" value="${t.id}"><span>${esc(t.n)}<small>${esc(t.s)}</small></span></label>`).join('');
-$('#f-sets').innerHTML=SETS.map(s=>`<label class="opt"><input type="checkbox" name="set" value="${s.id}"><span>${esc(s.n)}<small>${inr(s.rate)}/hr</small></span></label>`).join('');
+$('#f-sets').innerHTML=SETS.map(s=>`<label class="opt"><input type="checkbox" name="set" value="${s.id}"><span><img src="${I(pics(s)[0])}" alt="" loading="lazy"><b>${esc(s.n)}</b><small>${inr(s.rate)}/hr</small></span></label>`).join('');
 $('#f-dur').innerHTML=DUR.map(d=>`<label class="opt"><input type="radio" name="dur" value="${d.id}"><span>${esc(d.n)}<small>${esc(d.s)}</small></span></label>`).join('');
 $('#f-add').innerHTML=ADD.map(a=>`<div class="q"><label for="q-${a.id}">${esc(a.n)}<small>${inr(a.r)} ${esc(a.u)}</small></label><button type="button" data-q="${a.id}" data-d="-1" aria-label="Fewer: ${esc(a.n)}">−</button><output id="q-${a.id}">0</output><button type="button" data-q="${a.id}" data-d="1" aria-label="More: ${esc(a.n)}">+</button></div>`).join('');
 function applyPreset(id){Object.assign(state,preset(TYPES.find(t=>t.id===id)));sync();render()}
-function sync(){$$('[name=type]').forEach(i=>i.checked=i.value===state.type);$$('[name=set]').forEach(i=>i.checked=state.sets.has(i.value));$$('[name=dur]').forEach(i=>i.checked=i.value===state.dur)}
-function lines(){const d=DUR.find(x=>x.id===state.dur),L=[];state.sets.forEach(id=>{const s=SETS.find(x=>x.id===id);if(s)L.push([`${s.n} set · ${d.h} hrs`,s.rate*d.h*d.f])});ADD.forEach(a=>{const q=state.add[a.id]||0;if(q)L.push([`${a.n} × ${q}`,dayR(a,q)])});return L}
+function sync(){$$('[name=city]').forEach(i=>i.checked=i.value===state.city);$$('[name=type]').forEach(i=>i.checked=i.value===state.type);$$('[name=set]').forEach(i=>i.checked=state.sets.has(i.value));$$('[name=dur]').forEach(i=>i.checked=i.value===state.dur)}
+function lines(){const d=DUR.find(x=>x.id===state.dur),L=[];if(!enq())state.sets.forEach(id=>{const s=SETS.find(x=>x.id===id);if(s)L.push([`${s.n} set · ${d.h} hrs`,s.rate*d.h*d.f])});ADD.forEach(a=>{const q=state.add[a.id]||0;if(q)L.push([`${a.n} × ${q}`,enq()?null:dayR(a,q)])});return L}
 const total=()=>lines().reduce((s,l)=>s+l[1],0);
 function text(){const T=TYPES.find(t=>t.id===state.type),v=id=>$(id).value.trim();
- return [`New production: Atraski Studios`,`Production: ${T.n}`,`Duration: ${DUR.find(x=>x.id===state.dur).n}`,...lines().map(l=>`• ${l[0]}: ${inr(l[1])}`),`Estimate (sample rates, before GST): ${state.type==='custom'&&!lines().length?'quote on brief':inr(total())}`,`Date: ${v('#o-date')||'flexible'}`,`Name: ${v('#o-name')||'-'}`,`Brand: ${v('#o-brand')||'-'}`,`Phone: ${v('#o-phone')||'-'}`,`Brief: ${v('#o-brief')||'-'}`].join('\n')}
-function render(){ADD.forEach(a=>$('#q-'+a.id).textContent=state.add[a.id]||0);const L=lines();
- $('#cs-lines').innerHTML=(L.length?L:[[state.type==='custom'?'Brand films are quoted on the brief':'Pick a set to start',null]]).map(l=>`<div class="ln${l[1]==null?' e':''}"><span>${esc(l[0])}</span><span>${l[1]==null?'':inr(l[1])}</span></div>`).join('');
- $('#cs-total').textContent=state.type==='custom'&&!L.length?'On brief':inr(total());
+ return [enq()?`Production enquiry: Atraski Studios`:`New production: Atraski Studios`,`City: ${cityName()}`,`Production: ${T.n}`,`Duration: ${DUR.find(x=>x.id===state.dur).n}`,...lines().map(l=>l[1]==null?`• ${l[0]}`:`• ${l[0]}: ${inr(l[1])}`),enq()?'Quote: on enquiry':`Estimate (sample rates, before GST): ${state.type==='custom'&&!lines().length?'quote on brief':inr(total())}`,`Date: ${v('#o-date')||'flexible'}`,`Name: ${v('#o-name')||'-'}`,`Brand: ${v('#o-brand')||'-'}`,`Phone: ${v('#o-phone')||'-'}`,`Brief: ${v('#o-brief')||'-'}`].join('\n')}
+function render(){ADD.forEach(a=>$('#q-'+a.id).textContent=state.add[a.id]||0);const L=lines(),E=enq();
+ $('#f-sets').hidden=E;$('[name=dur][value=full]').parentNode.querySelector('small').textContent=E?'8 hours':'8 hours, 10% off';$('#noset').hidden=!E;$('#f-other').hidden=state.city!=='Other';$('#s-time').textContent=E?'Time':'Sets and time';
+ $('#cs-fine').textContent=E?'Prices depend on the city and location. We reply with a plan and a quote.':'Sample rates before GST, for planning only. The studio team sends your final quote. A 50% advance confirms the slot.';
+ if(!$('#obook').disabled)$('#obook').textContent=E?'Send enquiry':'Book this shoot';
+ $('#cs-lines').innerHTML=(L.length?L:[[E?'Add crew, or describe the shoot in the brief':state.type==='custom'?'Brand films are quoted on the brief':'Pick a set to start',null]]).map(l=>`<div class="ln${l[1]==null&&!(E&&L.length)?' e':''}"><span>${esc(l[0])}</span><span>${l[1]==null?'':inr(l[1])}</span></div>`).join('');
+ $('#cs-total').textContent=E?'On enquiry':state.type==='custom'&&!L.length?'On brief':inr(total());
  const dv=$('#o-date').value;$('#cs-date').textContent=dv?new Date(dv+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Date open';
  $('#wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(text())}`;
- try{localStorage.setItem('atr-order-2',JSON.stringify({...state,sets:[...state.sets]}))}catch(e){}}
-$('#of').addEventListener('change',e=>{const t=e.target;if(t.name==='type'){applyPreset(t.value);return}if(t.name==='set'){t.checked?state.sets.add(t.value):state.sets.delete(t.value)}if(t.name==='dur')state.dur=t.value;render()});
+ try{localStorage.setItem('atr-order-3',JSON.stringify({...state,sets:[...state.sets]}))}catch(e){}}
+$('#of').addEventListener('change',e=>{const t=e.target;if(t.name==='city')state.city=t.value;if(t.name==='type'){applyPreset(t.value);return}if(t.name==='set'){t.checked?state.sets.add(t.value):state.sets.delete(t.value)}if(t.name==='dur')state.dur=t.value;render()});
 $('#of').addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('o-'))render()});
 /* save booking to the server (MongoDB); WhatsApp stays as a backup */
 const api=async(url,body)=>{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(_){}if(!r.ok||!j.ok)throw new Error(j.error||'offline');return j};
 $('#of').addEventListener('submit',async e=>{e.preventDefault();const btn=$('#obook'),t=$('#toast'),v=id=>$(id).value.trim();
  if(!v('#o-name')||!v('#o-phone')){t.textContent='Add your name and number so we can confirm the slot.';return}
- const T=TYPES.find(x=>x.id===state.type);btn.disabled=true;btn.textContent='Sending…';
- try{const j=await api('/api/bookings',{name:v('#o-name'),brand:v('#o-brand'),phone:v('#o-phone'),date:v('#o-date'),brief:v('#o-brief'),production:T.n,duration:DUR.find(x=>x.id===state.dur).n,lines:lines().map(l=>({item:l[0],amount:l[1]})),estimate:total(),summary:text(),website:$('#o-hp').value});
-  t.textContent=`Booked. Your reference is ${j.ref}. We will call you within the hour, in studio hours.`;btn.textContent='Booked ✓'}
- catch(err){t.textContent=(err.message&&err.message!=='offline'&&!/fetch/i.test(err.message)?err.message+' ':'')+'Could not send from here. Use Send on WhatsApp instead.';btn.disabled=false;btn.textContent='Book this shoot'}});
+ if(state.city==='Other'&&!v('#o-city')){t.textContent='Tell us which city you are shooting in.';return}
+ const E=enq(),T=TYPES.find(x=>x.id===state.type);btn.disabled=true;btn.textContent='Sending…';
+ try{const j=await api('/api/bookings',{name:v('#o-name'),brand:v('#o-brand'),phone:v('#o-phone'),date:v('#o-date'),brief:v('#o-brief'),production:T.n,duration:DUR.find(x=>x.id===state.dur).n,city:cityName(),lines:lines().map(l=>({item:l[0],amount:l[1]||0})),estimate:E?0:total(),summary:text(),website:$('#o-hp').value});
+  t.textContent=E?`Enquiry received. Your reference is ${j.ref}. We will get back to you with a plan and a quote.`:`Booked. Your reference is ${j.ref}. We will call you within the hour, in studio hours.`;btn.textContent=E?'Sent ✓':'Booked ✓'}
+ catch(err){t.textContent=(err.message&&err.message!=='offline'&&!/fetch/i.test(err.message)?err.message+' ':'')+'Could not send from here. Use Send on WhatsApp instead.';btn.disabled=false;btn.textContent=E?'Send enquiry':'Book this shoot'}});
 $('#f-add').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const a=ADD.find(x=>x.id===b.dataset.q);state.add[a.id]=Math.max(0,(state.add[a.id]||0)+(a.step||1)*+b.dataset.d);render()});
-$('#setGo').addEventListener('click',()=>{state.sets.add($('#setGo').dataset.id);sync();render()});
+$('#enqGo').addEventListener('click',()=>{if(!enq())state.city='Delhi';sync();render()});
+const bookSet=id=>{state.city='Noida';state.sets=new Set([id]);sync();render()};
+$('#setAll').addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b)bookSet(b.dataset.book)});
 const copy=async(t,el)=>{try{await navigator.clipboard.writeText(t);el.textContent='Copied. Paste it into WhatsApp or email.'}catch(e){el.textContent='Copy was blocked here. Select the text and copy it by hand.'}};
 $('#copy').onclick=()=>copy(text(),$('#toast'));
 $('#wa').addEventListener('click',()=>{if(!$('#o-name').value.trim()||!$('#o-phone').value.trim())$('#toast').textContent='Add your name and number so we can confirm the slot.'});
-try{const s=JSON.parse(localStorage.getItem('atr-order-2')||'null');if(s&&s.type&&TYPES.some(t=>t.id===s.type))Object.assign(state,{type:s.type,sets:new Set(s.sets||[]),dur:s.dur||'full',add:s.add||{}});else Object.assign(state,preset(TYPES[0]))}catch(e){Object.assign(state,preset(TYPES[0]))}
+try{const s=JSON.parse(localStorage.getItem('atr-order-3')||'null');if(s&&s.type&&TYPES.some(t=>t.id===s.type))Object.assign(state,{city:PLACES.some(p=>p[0]===s.city)?s.city:'Noida',type:s.type,sets:new Set(s.sets||[]),dur:s.dur||'full',add:s.add||{}});else Object.assign(state,preset(TYPES[0]))}catch(e){Object.assign(state,preset(TYPES[0]))}
 const td=new Date();$('#o-date').min=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
 sync();render();
 
@@ -612,7 +641,7 @@ $('#brands').innerHTML=[...BRANDS,...BRANDS].map(b=>`<span>${esc(b)}</span>`).jo
 const splitLines=h=>{h.innerHTML=h.innerHTML.split(/<br\s*\/?>/).map(l=>`<span class="lw"><span>${l}</span></span>`).join('');h.classList.add('sp')};
 $$('.screen h2.W, footer > .W').forEach(splitLines);
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-$$('.screen h2.W,.kick p,.ro,.pd,.ci,.manifesto,.own>*,.stat,footer > .W,.fcols>div,.slist>button,.step').forEach(el=>{el.classList.add('rv');const i=[...el.parentNode.children].indexOf(el)%6;el.style.transitionDelay=(i*70)+'ms';rvIO.observe(el)});
+$$('.screen h2.W,.kick p,.ro,.pd,.ci,.manifesto,.own>*,.stat,footer > .W,.fcols>div').forEach(el=>{el.classList.add('rv');const i=[...el.parentNode.children].indexOf(el)%6;el.style.transitionDelay=(i*70)+'ms';rvIO.observe(el)});
 const cIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cIO.unobserve(e.target);const el=e.target,to=+el.dataset.to,suf=el.dataset.suf;if(reduce){el.textContent=to+suf;return}const t0=performance.now();const f=now=>{const p=Math.min(1,(now-t0)/1500);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});
 $$('[data-to]').forEach(el=>{el.textContent='0'+el.dataset.suf;cIO.observe(el)});
 /* intro leader */

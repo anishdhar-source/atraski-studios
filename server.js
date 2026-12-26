@@ -56,6 +56,9 @@ app.get('/api/health', async (req, res) => {
   catch { res.status(503).json({ ok: false, db: 'down' }); }
 });
 
+// Sets exist in Noida only. Any other city is a production enquiry: no set, no price.
+const SET_CITY = 'Noida';
+
 app.post('/api/bookings', rateLimit, async (req, res) => {
   const b = req.body || {};
   if (str(b.website)) return res.json({ ok: true, ref: ref('AS') }); // honeypot: bots fill hidden field
@@ -65,12 +68,18 @@ app.post('/api/bookings', rateLimit, async (req, res) => {
     phone: str(b.phone, 20),
     date: /^\d{4}-\d{2}-\d{2}$/.test(str(b.date)) ? str(b.date) : null,
     brief: str(b.brief, 2000),
+    city: str(b.city, 60),
     production: str(b.production, 80),
     duration: str(b.duration, 40),
     lines: Array.isArray(b.lines) ? b.lines.slice(0, 20).map(l => ({ item: str(l?.item, 120), amount: Number(l?.amount) || 0 })) : [],
     estimate: Number(b.estimate) || 0,
     summary: str(b.summary, 3000),
   };
+  doc.kind = doc.city && doc.city !== SET_CITY ? 'enquiry' : 'set booking';
+  if (doc.kind === 'enquiry') {
+    doc.lines = doc.lines.filter(l => !/ set · /.test(l.item)).map(l => ({ ...l, amount: 0 }));
+    doc.estimate = 0;
+  }
   if (!doc.name || !phoneOk(doc.phone)) return res.status(400).json({ ok: false, error: 'Add your name and a valid phone number.' });
   doc.ref = ref('AS');
   doc.status = 'new';

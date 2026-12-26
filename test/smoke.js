@@ -19,10 +19,16 @@ try {
   r = await post('/api/bookings', { name: 'Test', phone: '12' }); assert.equal(r.status, 400);
   r = await post('/api/bookings', { name: 'Riya', brand: 'Test Co', phone: '+91 98100 00000', date: '2027-01-10', production: 'Catalogue Day', estimate: 41800, lines: [{ item: 'Cyclorama set · 8 hrs', amount: 20000 }] });
   assert.equal(r.status, 201); const { ref } = await r.json(); assert.match(ref, /^AS-\d{6}-[0-9A-F]{4}$/);
+  // Outside Noida: saved as an enquiry, with no set and no price
+  r = await post('/api/bookings', { name: 'Dev', phone: '9810000000', city: 'Mumbai', estimate: 30000, lines: [{ item: 'Bedroom set · 8 hrs', amount: 20000 }, { item: 'Photographer × 1', amount: 8000 }] });
+  assert.equal(r.status, 201);
   r = await post('/api/partners', { studio: 'Blue Door', city: 'Pune', phone: '9810000000' }); assert.equal(r.status, 201);
   r = await fetch(base + '/api/admin/bookings'); assert.equal(r.status, 401);
   r = await fetch(base + '/api/admin/bookings', { headers: { authorization: 'Bearer test-token-1234567890' } });
-  const list = await r.json(); assert.equal(list.items.length, 1); assert.equal(list.items[0].ref, ref);
+  const list = await r.json(); assert.equal(list.items.length, 2);
+  const noida = list.items.find(i => i.ref === ref), mumbai = list.items.find(i => i.city === 'Mumbai');
+  assert.equal(noida.kind, 'set booking'); assert.equal(noida.estimate, 41800);
+  assert.equal(mumbai.kind, 'enquiry'); assert.equal(mumbai.estimate, 0); assert.deepEqual(mumbai.lines, [{ item: 'Photographer × 1', amount: 0 }]);
   const c = new MongoClient(uri); await c.connect(); assert.equal(await c.db('test').collection('partners').countDocuments(), 1); await c.close();
   console.log('All checks passed. Booking ref:', ref);
 } finally { srv.kill(); await mongo.stop(); }
