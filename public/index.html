@@ -349,7 +349,7 @@ body[data-v=about] .mini{display:none}
           <div class="step"><h3><b>1</b>Where</h3><div class="opts" id="f-city"></div><div class="fields" id="f-other" style="margin-top:12px" hidden><label class="full">Which city?<input type="text" id="o-city" maxlength="60" autocomplete="address-level2"></label></div></div>
           <div class="step"><h3><b>2</b>The production</h3><div class="opts" id="f-type"></div></div>
           <div class="step"><h3><b>3</b><span id="s-time">Sets and time</span></h3><p class="fine" id="noset" style="margin:0 0 12px" hidden>Our sets are in Noida only. For this city, tell us what you need and we will plan the production with you.</p><div class="picks" id="f-sets" style="margin-bottom:10px"></div><div class="opts" id="f-dur"></div></div>
-          <div class="step"><h3><b>4</b>Crew, talent, post</h3><div class="qg" id="f-add"></div></div>
+          <div class="step"><h3><b>4</b>Crew and post</h3><div class="qg" id="f-add"></div><p class="fine" id="modelnote" style="margin-top:16px">Need models? They are booked separately on <a href="https://atraskifashion.com/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Atraski Fashion</a>.</p></div>
           <div class="step"><h3><b>5</b>You</h3>
             <div class="fields">
               <label>Name<input type="text" id="o-name" autocomplete="name"></label>
@@ -364,7 +364,7 @@ body[data-v=about] .mini{display:none}
           <div class="hd"><b>Call sheet</b><span class="cap" id="cs-date">Date open</span></div>
           <div class="bd">
             <div id="cs-lines"></div>
-            <div class="tot"><span class="cap" id="cs-cap">Estimate</span><b id="cs-total">₹0</b></div>
+            <div class="tot"><span class="cap">Estimate</span><b id="cs-total">₹0</b></div>
             <p class="fine" id="cs-fine">Sample rates before GST, for planning only. The studio team sends your final quote. A 50% advance confirms the slot.</p>
             <input type="text" name="website" form="of" id="o-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
             <div class="acts"><button class="btn" type="submit" form="of" id="obook">Book this shoot</button><a class="btn gh" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn gh" type="button" id="copy">Copy</button></div>
@@ -483,8 +483,8 @@ const SETS=[
 ];
 const pics=s=>s.ph.flat().map(p=>p[0]);
 const TYPES=[
- {id:'cat',n:'Catalogue Day',s:'E-com stills',sets:['white','rustic'],dur:'full',add:{ph:1,model:1,mua:1,stills:60}},
- {id:'fest',n:'Festive Campaign',s:'Stills and reels',sets:['steps','rustic'],dur:'full',add:{ph:1,vid:1,model:2,mua:1,sty:1,reels:4,stills:30}},
+ {id:'cat',n:'Catalogue Day',s:'E-com stills',sets:['white','rustic'],dur:'full',add:{ph:1,mua:1,stills:60}},
+ {id:'fest',n:'Festive Campaign',s:'Stills and reels',sets:['steps','rustic'],dur:'full',add:{ph:1,vid:1,mua:1,sty:1,reels:4,stills:30}},
  {id:'food',n:'Food Story',s:'F&B stills and reels',sets:['white'],dur:'half',add:{ph:1,vid:1,reels:3,stills:20}},
  {id:'found',n:'Founder Series',s:'Interviews and reels',sets:['niche'],dur:'half',add:{vid:1,mua:1,reels:6}},
  {id:'creator',n:'Creator Pack',s:'Content day',sets:['blue'],dur:'half',add:{reels:4}},
@@ -492,7 +492,7 @@ const TYPES=[
  {id:'custom',n:'Brand Film',s:'Concept to final cut',sets:[],dur:'full',add:{}}
 ];
 const DUR=[{id:'half',n:'Half day',s:'4 hours',h:4,f:1},{id:'full',n:'Full day',s:'8 hours, 10% off',h:8,f:.9}];
-const ADD=[{id:'ph',n:'Photographer',u:'per day',r:8000,day:1},{id:'vid',n:'Videographer',u:'per day',r:10000,day:1},{id:'model',n:'Models',u:'Charged on actuals',act:1},{id:'mua',n:'Hair and makeup',u:'per day',r:5000,day:1},{id:'sty',n:'Stylist',u:'per day',r:5000,day:1},{id:'stills',n:'Retouched stills',u:'per image',r:250,step:10},{id:'reels',n:'Edited reels',u:'per reel',r:1500}];
+const ADD=[{id:'ph',n:'Photographer',u:'per day',r:8000,day:1},{id:'vid',n:'Videographer',u:'per day',r:10000,day:1},{id:'mua',n:'Hair and makeup',u:'per day',r:5000,day:1},{id:'sty',n:'Stylist',u:'per day',r:5000,day:1},{id:'stills',n:'Retouched stills',u:'per image',r:250,step:10},{id:'reels',n:'Edited reels',u:'per reel',r:1500}];
 const CITIES=[{c:'Noida',t:'Sets live',st:'live'},...['Delhi','Kolkata','Mumbai','Bengaluru','Hyderabad','Pune','Chennai'].map(c=>({c,t:'Production enquiry'}))];
 const BRANDS=['Bath Alchemy','Defence Bakery','Zokrypt','Kozu','The Pant Project','StoryTV','VerticalTV','Shein','Zerqo','B Sirkar Jewellers','Mio Amore','YouGlo','Bonn','Mespee'];
 
@@ -585,20 +585,19 @@ $('#f-city').innerHTML=PLACES.map(([c,s])=>`<label class="opt"><input type="radi
 $('#f-type').innerHTML=TYPES.map(t=>`<label class="opt"><input type="radio" name="type" value="${t.id}"><span>${esc(t.n)}<small>${esc(t.s)}</small></span></label>`).join('');
 $('#f-sets').innerHTML=SETS.map(s=>`<label class="opt"><input type="checkbox" name="set" value="${s.id}"><span><img src="${I(pics(s)[0])}" alt="" loading="lazy"><b>${esc(s.n)}</b><small>${inr(s.rate)}/hr</small></span></label>`).join('');
 $('#f-dur').innerHTML=DUR.map(d=>`<label class="opt"><input type="radio" name="dur" value="${d.id}"><span>${esc(d.n)}<small>${esc(d.s)}</small></span></label>`).join('');
-$('#f-add').innerHTML=ADD.map(a=>`<div class="q"><label for="q-${a.id}">${esc(a.n)}<small>${a.act?esc(a.u):`${inr(a.r)} ${esc(a.u)}`}</small></label><button type="button" data-q="${a.id}" data-d="-1" aria-label="Fewer: ${esc(a.n)}">−</button><output id="q-${a.id}">0</output><button type="button" data-q="${a.id}" data-d="1" aria-label="More: ${esc(a.n)}">+</button></div>`).join('');
+$('#f-add').innerHTML=ADD.map(a=>`<div class="q"><label for="q-${a.id}">${esc(a.n)}<small>${inr(a.r)} ${esc(a.u)}</small></label><button type="button" data-q="${a.id}" data-d="-1" aria-label="Fewer: ${esc(a.n)}">−</button><output id="q-${a.id}">0</output><button type="button" data-q="${a.id}" data-d="1" aria-label="More: ${esc(a.n)}">+</button></div>`).join('');
 function applyPreset(id){Object.assign(state,preset(TYPES.find(t=>t.id===id)));sync();render()}
 function sync(){$$('[name=city]').forEach(i=>i.checked=i.value===state.city);$$('[name=type]').forEach(i=>i.checked=i.value===state.type);$$('[name=set]').forEach(i=>i.checked=state.sets.has(i.value));$$('[name=dur]').forEach(i=>i.checked=i.value===state.dur)}
-function lines(){const d=DUR.find(x=>x.id===state.dur),L=[];if(!enq())state.sets.forEach(id=>{const s=SETS.find(x=>x.id===id);if(s)L.push([`${s.n} set · ${d.h} hrs`,s.rate*d.h*d.f])});ADD.forEach(a=>{const q=state.add[a.id]||0;if(q)L.push([`${a.n} × ${q}`,enq()||a.act?null:dayR(a,q),!enq()&&a.act?'On actuals':''])});return L}
-const extra=()=>lines().some(l=>l[2]); /* an item charged on actuals is listed but never added to the total */
-const total=()=>lines().reduce((s,l)=>s+(l[1]||0),0);
+function lines(){const d=DUR.find(x=>x.id===state.dur),L=[];if(!enq())state.sets.forEach(id=>{const s=SETS.find(x=>x.id===id);if(s)L.push([`${s.n} set · ${d.h} hrs`,s.rate*d.h*d.f])});ADD.forEach(a=>{const q=state.add[a.id]||0;if(q)L.push([`${a.n} × ${q}`,enq()?null:dayR(a,q)])});return L}
+const total=()=>lines().reduce((s,l)=>s+l[1],0);
 function text(){const T=TYPES.find(t=>t.id===state.type),v=id=>$(id).value.trim();
- return [enq()?`Production enquiry: Atraski Studios`:`New production: Atraski Studios`,`City: ${cityName()}`,`Production: ${T.n}`,`Duration: ${DUR.find(x=>x.id===state.dur).n}`,...lines().map(l=>l[1]==null?`• ${l[0]}${l[2]?': on actuals':''}`:`• ${l[0]}: ${inr(l[1])}`),enq()?'Quote: on enquiry':`Estimate (sample rates, before GST): ${state.type==='custom'&&!lines().length?'quote on brief':extra()?(total()?inr(total())+', plus ':'')+'models on actuals':inr(total())}`,`Date: ${v('#o-date')||'flexible'}`,`Name: ${v('#o-name')||'-'}`,`Brand: ${v('#o-brand')||'-'}`,`Phone: ${v('#o-phone')||'-'}`,`Brief: ${v('#o-brief')||'-'}`].join('\n')}
+ return [enq()?`Production enquiry: Atraski Studios`:`New production: Atraski Studios`,`City: ${cityName()}`,`Production: ${T.n}`,`Duration: ${DUR.find(x=>x.id===state.dur).n}`,...lines().map(l=>l[1]==null?`• ${l[0]}`:`• ${l[0]}: ${inr(l[1])}`),enq()?'Quote: on enquiry':`Estimate (sample rates, before GST): ${state.type==='custom'&&!lines().length?'quote on brief':inr(total())}`,`Date: ${v('#o-date')||'flexible'}`,`Name: ${v('#o-name')||'-'}`,`Brand: ${v('#o-brand')||'-'}`,`Phone: ${v('#o-phone')||'-'}`,`Brief: ${v('#o-brief')||'-'}`].join('\n')}
 function render(){ADD.forEach(a=>$('#q-'+a.id).textContent=state.add[a.id]||0);const L=lines(),E=enq();
  $('#f-sets').hidden=E;$('[name=dur][value=full]').parentNode.querySelector('small').textContent=E?'8 hours':'8 hours, 10% off';$('#noset').hidden=!E;$('#f-other').hidden=state.city!=='Other';$('#s-time').textContent=E?'Time':'Sets and time';
- $('#cs-fine').textContent=E?'Prices depend on the city and location. We reply with a plan and a quote.':'Sample rates before GST, for planning only. The studio team sends your final quote. A 50% advance confirms the slot.'+(extra()?' Models are charged on actuals and are not in this estimate.':'');$('#cs-cap').textContent=!E&&extra()?'Estimate, models extra':'Estimate';
+ $('#cs-fine').textContent=E?'Prices depend on the city and location. We reply with a plan and a quote.':'Sample rates before GST, for planning only. The studio team sends your final quote. A 50% advance confirms the slot.';
  if(!$('#obook').disabled)$('#obook').textContent=E?'Send enquiry':'Book this shoot';
- $('#cs-lines').innerHTML=(L.length?L:[[E?'Add crew, or describe the shoot in the brief':state.type==='custom'?'Brand films are quoted on the brief':'Pick a set to start',null]]).map(l=>`<div class="ln${l[1]==null&&!L.length?' e':''}"><span>${esc(l[0])}</span><span>${l[1]==null?l[2]||'':inr(l[1])}</span></div>`).join('');
- $('#cs-total').textContent=E?'On enquiry':state.type==='custom'&&!L.length?'On brief':extra()&&!total()?'On actuals':inr(total());
+ $('#cs-lines').innerHTML=(L.length?L:[[E?'Add crew, or describe the shoot in the brief':state.type==='custom'?'Brand films are quoted on the brief':'Pick a set to start',null]]).map(l=>`<div class="ln${l[1]==null&&!(E&&L.length)?' e':''}"><span>${esc(l[0])}</span><span>${l[1]==null?'':inr(l[1])}</span></div>`).join('');
+ $('#cs-total').textContent=E?'On enquiry':state.type==='custom'&&!L.length?'On brief':inr(total());
  const dv=$('#o-date').value;$('#cs-date').textContent=dv?new Date(dv+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Date open';
  $('#wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(text())}`;
  try{localStorage.setItem('atr-order-3',JSON.stringify({...state,sets:[...state.sets]}))}catch(e){}}
@@ -610,7 +609,7 @@ $('#of').addEventListener('submit',async e=>{e.preventDefault();const btn=$('#ob
  if(!v('#o-name')||!v('#o-phone')){t.textContent='Add your name and number so we can confirm the slot.';return}
  if(state.city==='Other'&&!v('#o-city')){t.textContent='Tell us which city you are shooting in.';return}
  const E=enq(),T=TYPES.find(x=>x.id===state.type);btn.disabled=true;btn.textContent='Sending…';
- try{const j=await api('/api/bookings',{name:v('#o-name'),brand:v('#o-brand'),phone:v('#o-phone'),date:v('#o-date'),brief:v('#o-brief'),production:T.n,duration:DUR.find(x=>x.id===state.dur).n,city:cityName(),lines:lines().map(l=>({item:l[0]+(l[2]?' (on actuals)':''),amount:l[1]||0})),estimate:E?0:total(),summary:text(),website:$('#o-hp').value});
+ try{const j=await api('/api/bookings',{name:v('#o-name'),brand:v('#o-brand'),phone:v('#o-phone'),date:v('#o-date'),brief:v('#o-brief'),production:T.n,duration:DUR.find(x=>x.id===state.dur).n,city:cityName(),lines:lines().map(l=>({item:l[0],amount:l[1]||0})),estimate:E?0:total(),summary:text(),website:$('#o-hp').value});
   t.textContent=E?`Enquiry received. Your reference is ${j.ref}. We will get back to you with a plan and a quote.`:`Booked. Your reference is ${j.ref}. We will call you within the hour, in studio hours.`;btn.textContent=E?'Sent ✓':'Booked ✓'}
  catch(err){t.textContent=(err.message&&err.message!=='offline'&&!/fetch/i.test(err.message)?err.message+' ':'')+'Could not send from here. Use Send on WhatsApp instead.';btn.disabled=false;btn.textContent=E?'Send enquiry':'Book this shoot'}});
 $('#f-add').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const a=ADD.find(x=>x.id===b.dataset.q);state.add[a.id]=Math.max(0,(state.add[a.id]||0)+(a.step||1)*+b.dataset.d);render()});
