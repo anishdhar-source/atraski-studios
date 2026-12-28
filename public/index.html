@@ -133,6 +133,7 @@ button{font:inherit;color:inherit}
 .step h3 b{color:#fff}
 .opts{display:flex;flex-wrap:wrap;gap:6px}
 .opt{position:relative}
+.og{font-size:12px;color:var(--mute);margin:0 0 8px}.opts+.og{margin-top:18px}
 .opt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .opt span{display:flex;flex-direction:column;justify-content:center;min-height:46px;padding:8px 18px;border:1px solid #333;border-radius:999px;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer;transition:.2s}
 .opt span small{font-weight:400;color:var(--mute);font-size:12px}
@@ -347,15 +348,15 @@ body[data-v=about] .mini{display:none}
   <div data-view="produce">
   <section class="screen" id="produce">
     <div class="wrap">
-      <div class="kick"><h2 class="W">Book a<br>production</h2><p>Tell us what you want to make. We plan it, crew it, shoot it and deliver it, from ad films to catalogue days.</p></div>
+      <div class="kick"><h2 class="W">Book a<br>production</h2><p>Tell us what you want to make. Catalogue, product and content days can be booked right here. Ad films and campaigns start with your brief: write to <a href="mailto:anish.dhar@atraski.com" style="color:#fff;text-decoration:underline">anish.dhar@atraski.com</a>.</p></div>
       <div class="prod">
         <form id="of" novalidate>
           <div class="step"><h3><b>1</b>Booking</h3><div class="opts" id="f-mode"></div></div>
           <div class="step" id="st-city"><h3><b>2</b>Where</h3><div class="opts" id="f-city"></div></div>
-          <div class="step" id="st-type"><h3><b>3</b>The production</h3><div class="opts" id="f-type"></div><p class="fine" id="adnote" style="margin:14px 0 0" hidden>Ad films are made with our partner, Azure Pictures. Tell us the idea in the brief and we reply with a plan and a quote.</p></div>
-          <div class="step"><h3><b>4</b><span id="s-time">Sets and time</span></h3><p class="fine" id="noset" style="margin:0 0 12px" hidden>Our Delhi studio has roller backdrops only. For built sets, choose Noida.</p><div class="picks" id="f-sets" style="margin-bottom:10px"></div><div class="opts" id="f-dur"></div></div>
+          <div class="step" id="st-type"><h3><b>3</b>The production</h3><div id="f-type"></div><p class="fine" id="adnote" style="margin:14px 0 0" hidden></p></div>
+          <div class="step" id="st-time"><h3><b>4</b><span id="s-time">Sets and time</span></h3><p class="fine" id="noset" style="margin:0 0 12px" hidden>Our Delhi studio has roller backdrops only. For built sets, choose Noida.</p><div class="picks" id="f-sets" style="margin-bottom:10px"></div><div class="opts" id="f-dur"></div></div>
           <div class="step" id="st-crew"><h3><b>5</b>Crew and post</h3><div class="qg" id="f-add"></div><p class="fine" id="modelnote" style="margin-top:16px">Need models? They are booked separately on <a href="https://atraskifashion.com/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Atraski Fashion</a>.</p></div>
-          <div class="step"><h3><b>6</b>You</h3>
+          <div class="step"><h3><b>6</b><span id="s-you">You</span></h3>
             <div class="fields">
               <label>Name<input type="text" id="o-name" autocomplete="name"></label>
               <label>Brand<input type="text" id="o-brand" autocomplete="organization"></label>
@@ -366,14 +367,14 @@ body[data-v=about] .mini{display:none}
           </div>
         </form>
         <aside class="sheet" aria-label="Call sheet">
-          <div class="hd"><b>Call sheet</b><span class="cap" id="cs-date">Date open</span></div>
+          <div class="hd"><b id="cs-h">Call sheet</b><span class="cap" id="cs-date">Date open</span></div>
           <div class="bd">
             <div id="cs-lines"></div>
             <div class="tot"><span class="cap">Estimate</span><b id="cs-total">₹0</b></div>
-            <p class="fine" id="cs-fine">Sample rates before GST, for planning only. The studio team sends your final quote. A 50% advance confirms the slot.</p>
+            <p class="fine" id="cs-fine"></p>
             <input type="text" name="website" form="of" id="o-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-            <div class="acts"><button class="btn" type="submit" form="of" id="obook">Book this shoot</button><a class="btn gh" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn gh" type="button" id="copy">Copy</button></div>
-            <div class="toast" id="toast" role="status"></div>
+            <div class="acts"><button class="btn" type="submit" form="of" id="obook">Book this shoot</button><a class="btn gh" id="mail" href="#">Email us</a><a class="btn gh" id="wa" href="#" target="_blank" rel="noopener" hidden>Send on WhatsApp</a><button class="btn gh" type="button" id="copy">Copy</button></div>
+            <div class="toast" id="toast" role="status"></div><p class="fine" style="margin:4px 0 0">Or write to <a href="mailto:anish.dhar@atraski.com" style="color:#fff;text-decoration:underline">anish.dhar@atraski.com</a></p>
           </div>
         </aside>
       </div>
@@ -408,7 +409,7 @@ body[data-v=about] .mini{display:none}
   <img class="flogo" src="img/atraski-logo.png" alt="Atraski Studios">
   <div class="fcols">
     <div><b>Studios</b>Asind Studio, Sector 80, Noida<br>Backdrop studio, Delhi</div>
-    <div><b>Office</b>Atraski Studios<br>Chittaranjan Park, New Delhi</div>
+    <div><b>Office</b>Atraski Studios<br>Chittaranjan Park, New Delhi<a href="mailto:anish.dhar@atraski.com" style="color:#fff">anish.dhar@<wbr>atraski.com</a></div>
     <div><b>Partners</b><a href="https://www.instagram.com/_azure_pictures_studio/" target="_blank" rel="noopener">Azure Pictures</a><a href="https://asind.in" target="_blank" rel="noopener">Asind Studio</a><a href="https://atraski.com" target="_blank" rel="noopener">At Buzz by Atraski</a></div>
     <div><b>Hours</b>Mon to Sat, 10 am to 6 pm<br>Late calls on request</div>
   </div>
@@ -429,7 +430,7 @@ body[data-v=about] .mini{display:none}
 </footer>
   </div>
 </main>
-<p class="mini cap"><span>© 2026 Atraski Studios</span><span>Asind Studio, Noida · Backdrop studio, Delhi · Mon to Sat, 10 to 6</span></p>
+<p class="mini cap"><span>© 2026 Atraski Studios</span><a href="mailto:anish.dhar@atraski.com" style="color:#999;text-transform:none">anish.dhar@atraski.com</a><span>Asind Studio, Noida · Backdrop studio, Delhi · Mon to Sat, 10 to 6</span></p>
 
 <dialog id="lb" aria-label="Project">
   <button class="x" type="button" id="lbx" aria-label="Close">✕</button>
@@ -443,6 +444,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const WA=''; /* studio WhatsApp number with country code, e.g. 9198xxxxxxxx */
+const MAIL='anish.dhar@atraski.com';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const I=f=>'img/'+f;
 
@@ -482,12 +484,12 @@ const SETS=[
 const pics=s=>s.ph.flat().map(p=>p[0]);
 const TYPES=[
  {id:'cat',n:'Catalogue Day',s:'E-com stills',sets:['white','rustic'],dur:'full',add:{ph:1,mua:1,stills:60}},
- {id:'fest',n:'Festive Campaign',s:'Stills and reels',sets:['steps','rustic'],dur:'full',add:{ph:1,vid:1,mua:1,sty:1,reels:4,stills:30}},
+ {id:'fest',brief:1,n:'Festive Campaign',s:'Stills and reels',sets:['steps','rustic'],dur:'full',add:{ph:1,vid:1,mua:1,sty:1,reels:4,stills:30}},
  {id:'food',n:'Food Story',s:'F&B stills and reels',sets:['white'],dur:'half',add:{ph:1,vid:1,reels:3,stills:20}},
  {id:'found',n:'Founder Series',s:'Interviews and reels',sets:['niche'],dur:'half',add:{vid:1,mua:1,reels:6}},
  {id:'creator',n:'Creator Pack',s:'Content day',sets:['blue'],dur:'half',add:{reels:4}},
  {id:'product',n:'Product Shoot',s:'Packshots',sets:['white'],dur:'half',add:{ph:1,stills:30}},
- {id:'custom',n:'Ad Film',s:'With Azure Pictures',sets:[],dur:'full',add:{}}
+ {id:'custom',brief:1,n:'Ad Film',s:'With Azure Pictures',sets:[],dur:'full',add:{}}
 ];
 const DUR=[{id:'half',n:'Half day',s:'4 hours',h:4,f:1},{id:'full',n:'Full day',s:'8 hours, 10% off',h:8,f:.9}];
 const ADD=[{id:'ph',n:'Photographer',u:'per day',r:8000,day:1},{id:'vid',n:'Videographer',u:'per day',r:10000,day:1},{id:'mua',n:'Hair and makeup',u:'per day',r:5000,day:1},{id:'sty',n:'Stylist',u:'per day',r:5000,day:1},{id:'stills',n:'Retouched stills',u:'per image',r:250,step:10},{id:'reels',n:'Edited reels',u:'per reel',r:1500}];
@@ -584,49 +586,55 @@ const dayR=(a,q)=>a.day?q*a.r*(state.dur==='half'?.6:1):q*a.r;
 const MODES=[['full','Full production','We plan, crew and shoot it'],['studio','Studio only','Asind Studio, Noida']];
 const PLACES=[['Noida','Asind Studio, built sets'],['Delhi','Backdrop studio']];
 const solo=()=>state.mode==='studio',enq=()=>!solo()&&state.city!=='Noida',adf=()=>!solo()&&state.type==='custom';
+/* ad films and campaigns go on the brief: no clicks, no price, the client writes to us */
+const brf=()=>!solo()&&!!TYPES.find(t=>t.id===state.type).brief;
 const cityName=()=>solo()?'Noida':state.city;
 const prodName=()=>solo()?'Studio only':TYPES.find(t=>t.id===state.type).n;
 $('#f-mode').innerHTML=MODES.map(([id,n,s])=>`<label class="opt"><input type="radio" name="mode" value="${id}"><span>${n}<small>${s}</small></span></label>`).join('');
 $('#f-city').innerHTML=PLACES.map(([c,s])=>`<label class="opt"><input type="radio" name="city" value="${c}"><span>${c}<small>${s}</small></span></label>`).join('');
-$('#f-type').innerHTML=TYPES.map(t=>`<label class="opt"><input type="radio" name="type" value="${t.id}"><span>${esc(t.n)}<small>${esc(t.s)}</small></span></label>`).join('');
+const tOpt=t=>`<label class="opt"><input type="radio" name="type" value="${t.id}"><span>${esc(t.n)}<small>${esc(t.s)}</small></span></label>`;
+$('#f-type').innerHTML=`<p class="og">Book here</p><div class="opts">${TYPES.filter(t=>!t.brief).map(tOpt).join('')}</div><p class="og">Send us a brief</p><div class="opts">${TYPES.filter(t=>t.brief).map(tOpt).join('')}</div>`;
 $('#f-sets').innerHTML=SETS.map(s=>`<label class="opt"><input type="checkbox" name="set" value="${s.id}"><span><img src="${I(pics(s)[0])}" alt="" loading="lazy"><b>${esc(s.n)}</b><small>${inr(s.rate)}/hr</small></span></label>`).join('');
 $('#f-dur').innerHTML=DUR.map(d=>`<label class="opt"><input type="radio" name="dur" value="${d.id}"><span>${esc(d.n)}<small>${esc(d.s)}</small></span></label>`).join('');
 $('#f-add').innerHTML=ADD.map(a=>`<div class="q"><label for="q-${a.id}">${esc(a.n)}<small>${inr(a.r)} ${esc(a.u)}</small></label><button type="button" data-q="${a.id}" data-d="-1" aria-label="Fewer: ${esc(a.n)}">−</button><output id="q-${a.id}">0</output><button type="button" data-q="${a.id}" data-d="1" aria-label="More: ${esc(a.n)}">+</button></div>`).join('');
 function applyPreset(id){state.mode='full';Object.assign(state,preset(TYPES.find(t=>t.id===id)));sync();render()}
 function sync(){$$('[name=mode]').forEach(i=>i.checked=i.value===state.mode);$$('[name=city]').forEach(i=>i.checked=i.value===state.city);$$('[name=type]').forEach(i=>i.checked=i.value===state.type);$$('[name=set]').forEach(i=>i.checked=state.sets.has(i.value));$$('[name=dur]').forEach(i=>i.checked=i.value===state.dur)}
-function lines(){const d=DUR.find(x=>x.id===state.dur),L=[];if(enq()&&!adf())L.push([`Backdrop studio, Delhi · ${d.h} hrs`,null]);if(!enq())state.sets.forEach(id=>{const s=SETS.find(x=>x.id===id);if(s)L.push([`${s.n} set · ${d.h} hrs`,s.rate*d.h*d.f])});if(!solo())ADD.forEach(a=>{const q=state.add[a.id]||0;if(q)L.push([`${a.n} × ${q}`,enq()?null:dayR(a,q)])});return L}
+function lines(){if(brf())return[];const d=DUR.find(x=>x.id===state.dur),L=[];if(enq()&&!adf())L.push([`Backdrop studio, Delhi · ${d.h} hrs`,null]);if(!enq())state.sets.forEach(id=>{const s=SETS.find(x=>x.id===id);if(s)L.push([`${s.n} set · ${d.h} hrs`,s.rate*d.h*d.f])});if(!solo())ADD.forEach(a=>{const q=state.add[a.id]||0;if(q)L.push([`${a.n} × ${q}`,enq()?null:dayR(a,q)])});return L}
 const total=()=>lines().reduce((s,l)=>s+l[1],0);
 function text(){const v=id=>$(id).value.trim();
- return [`${solo()?'Studio booking':'New production'}: Atraski Studios`,`City: ${cityName()}`,`Production: ${prodName()}`,`Duration: ${DUR.find(x=>x.id===state.dur).n}`,...lines().map(l=>l[1]==null?`• ${l[0]}`:`• ${l[0]}: ${inr(l[1])}`),enq()?'Quote: on request':`Estimate (sample rates, before GST): ${adf()&&!lines().length?'quote on brief':inr(total())}`,`Date: ${v('#o-date')||'flexible'}`,`Name: ${v('#o-name')||'-'}`,`Brand: ${v('#o-brand')||'-'}`,`Phone: ${v('#o-phone')||'-'}`,`Brief: ${v('#o-brief')||'-'}`].join('\n')}
+ if(brf())return [`${prodName()} brief: Atraski Studios`,`City: ${cityName()}`,`Shoot date: ${v('#o-date')||'flexible'}`,`Name: ${v('#o-name')||'-'}`,`Brand: ${v('#o-brand')||'-'}`,`Phone: ${v('#o-phone')||'-'}`,'','Brief:',v('#o-brief')||'-'].join('\n');
+ return [`${solo()?'Studio booking':'New production'}: Atraski Studios`,`City: ${cityName()}`,`Production: ${prodName()}`,`Duration: ${DUR.find(x=>x.id===state.dur).n}`,...lines().map(l=>l[1]==null?`• ${l[0]}`:`• ${l[0]}: ${inr(l[1])}`),enq()?'Quote: on request':`Estimate (before GST, final quote to follow): ${inr(total())}`,`Date: ${v('#o-date')||'flexible'}`,`Name: ${v('#o-name')||'-'}`,`Brand: ${v('#o-brand')||'-'}`,`Phone: ${v('#o-phone')||'-'}`,`Brief: ${v('#o-brief')||'-'}`].join('\n')}
 const bookLabel=()=>solo()?'Book the studio':enq()?'Request a quote':'Book this shoot';
-function render(){ADD.forEach(a=>$('#q-'+a.id).textContent=state.add[a.id]||0);const L=lines(),E=enq();
- $('#f-sets').hidden=E;$('[name=dur][value=full]').parentNode.querySelector('small').textContent=E?'8 hours':'8 hours, 10% off';$('#noset').hidden=!E;$('#adnote').hidden=!adf();$('#s-time').textContent=E?'Time':adf()?'Sets, if you need them, and time':'Sets and time';
- $('#st-city').hidden=$('#st-type').hidden=$('#st-crew').hidden=solo();$$('#of .step:not([hidden]) h3 > b').forEach((b,i)=>b.textContent=i+1);
- $('#cs-fine').textContent=E?'Delhi shoots are quoted per production. We reply with a plan and a quote.':'Sample rates before GST, for planning only. The studio team sends your final quote. A 50% advance confirms the slot.';
+function render(){const B=brf();ADD.forEach(a=>$('#q-'+a.id).textContent=state.add[a.id]||0);const L=lines(),E=enq();
+ $('#f-sets').hidden=E;$('[name=dur][value=full]').parentNode.querySelector('small').textContent=E?'8 hours':'8 hours, 10% off';$('#noset').hidden=!E;$('#adnote').hidden=!B;$('#adnote').textContent=(adf()?'Ad films are made with our partner, Azure Pictures. ':'Every campaign is different, so we plan it around your brief. ')+'Send us the brief and we reply with a plan and a quote.';$('#s-time').textContent=E?'Time':'Sets and time';
+ $('#st-city').hidden=$('#st-type').hidden=solo();$('#st-crew').hidden=solo()||B;$('#st-time').hidden=B;$('#s-you').textContent=B?'You and your brief':'You';$('#cs-h').textContent=B?'Your brief':'Call sheet';$('#o-brief').placeholder=B?'What are you selling, where will it run, how many films or images, any reference links, and your budget range.':'40 kurtas on white, 6 lifestyle frames and 3 reels for the new drop.';$$('#of .step:not([hidden]) h3 > b').forEach((b,i)=>b.textContent=i+1);
+ $('#cs-fine').textContent=B?'Quoted on your brief. Email it to us and we reply with a plan and a quote.':E?'Delhi shoots are quoted per production. We reply with a plan and a quote.':'Estimate before GST, for planning. The studio team sends your final quote. A 50% advance confirms the slot.';
  if(!$('#obook').disabled)$('#obook').textContent=bookLabel();
- $('#cs-lines').innerHTML=(L.length?L:[[adf()?'Ad films are quoted on the brief':'Pick a set to start',null]]).map(l=>`<div class="ln${l[1]==null&&!(E&&L.length)?' e':''}"><span>${esc(l[0])}</span><span>${l[1]==null?'':inr(l[1])}</span></div>`).join('');
- $('#cs-total').textContent=E?'On request':adf()&&!L.length?'On brief':inr(total());
+ $('#cs-lines').innerHTML=(L.length?L:[[B?`${prodName()}, ${cityName()}`:'Pick a set to start',null]]).map(l=>`<div class="ln${l[1]==null&&!(E&&L.length)?' e':''}"><span>${esc(l[0])}</span><span>${l[1]==null?'':inr(l[1])}</span></div>`).join('');
+ $('#cs-total').textContent=B?'On brief':E?'On request':inr(total());
  const dv=$('#o-date').value;$('#cs-date').textContent=dv?new Date(dv+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Date open';
- $('#wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(text())}`;
+ $('#obook').hidden=B;$('#mail').className=B?'btn':'btn gh';$('#mail').textContent=B?'Email your brief':'Email us';
+ $('#mail').href=`mailto:${MAIL}?subject=${encodeURIComponent(`${prodName()}${$('#o-brand').value.trim()?' for '+$('#o-brand').value.trim():''}: ${B?'brief':'shoot enquiry'}`)}&body=${encodeURIComponent(text().replace(/\n/g,'\r\n'))}`;
+ $('#wa').hidden=!WA;if(WA)$('#wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(text())}`;
  try{localStorage.setItem('atr-order-3',JSON.stringify({...state,sets:[...state.sets]}))}catch(e){}}
 $('#of').addEventListener('change',e=>{const t=e.target;if(t.name==='mode'){state.mode=t.value;if(solo())state.city='Noida';sync()}if(t.name==='city')state.city=t.value;if(t.name==='type'){applyPreset(t.value);return}if(t.name==='set'){t.checked?state.sets.add(t.value):state.sets.delete(t.value)}if(t.name==='dur')state.dur=t.value;render()});
 $('#of').addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('o-'))render()});
 /* save booking to the server (MongoDB); WhatsApp stays as a backup */
 const api=async(url,body)=>{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(_){}if(!r.ok||!j.ok)throw new Error(j.error||'offline');return j};
-$('#of').addEventListener('submit',async e=>{e.preventDefault();const btn=$('#obook'),t=$('#toast'),v=id=>$(id).value.trim();
+$('#of').addEventListener('submit',async e=>{e.preventDefault();if(brf()){$('#mail').click();return}const btn=$('#obook'),t=$('#toast'),v=id=>$(id).value.trim();
  if(!v('#o-name')||!v('#o-phone')){t.textContent='Add your name and number so we can confirm the slot.';return}
  if(solo()&&!state.sets.size){t.textContent='Pick at least one set to book the studio.';return}
  const E=enq();btn.disabled=true;btn.textContent='Sending…';
  try{const j=await api('/api/bookings',{name:v('#o-name'),brand:v('#o-brand'),phone:v('#o-phone'),date:v('#o-date'),brief:v('#o-brief'),production:prodName(),duration:DUR.find(x=>x.id===state.dur).n,city:cityName(),lines:lines().map(l=>({item:l[0],amount:l[1]||0})),estimate:E?0:total(),summary:text(),website:$('#o-hp').value});
   t.textContent=E?`Request received. Your reference is ${j.ref}. We will get back to you with a plan and a quote.`:`Booked. Your reference is ${j.ref}. We will call you within the hour, in studio hours.`;btn.textContent=E?'Sent ✓':'Booked ✓'}
- catch(err){t.textContent=(err.message&&err.message!=='offline'&&!/fetch/i.test(err.message)?err.message+' ':'')+'Could not send from here. Use Send on WhatsApp instead.';btn.disabled=false;btn.textContent=bookLabel()}});
+ catch(err){t.textContent=(err.message&&err.message!=='offline'&&!/fetch/i.test(err.message)?err.message+' ':'')+`Please email it to ${MAIL} instead.`;btn.disabled=false;btn.textContent=bookLabel()}});
 $('#f-add').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const a=ADD.find(x=>x.id===b.dataset.q);state.add[a.id]=Math.max(0,(state.add[a.id]||0)+(a.step||1)*+b.dataset.d);render()});
 $('[data-city]').addEventListener('click',e=>{state.mode='full';state.city=e.currentTarget.dataset.city;sync();render()});
-const bookSet=id=>{state.city='Noida';state.sets=new Set([id]);sync();render()};
+const bookSet=id=>{if(brf())Object.assign(state,preset(TYPES[0]));state.city='Noida';state.sets=new Set([id]);sync();render()};
 $('#setAll').addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b)bookSet(b.dataset.book)});
 const copy=async(t,el)=>{try{await navigator.clipboard.writeText(t);el.textContent='Copied. Paste it into WhatsApp or email.'}catch(e){el.textContent='Copy was blocked here. Select the text and copy it by hand.'}};
 $('#copy').onclick=()=>copy(text(),$('#toast'));
-$('#wa').addEventListener('click',()=>{if(!$('#o-name').value.trim()||!$('#o-phone').value.trim())$('#toast').textContent='Add your name and number so we can confirm the slot.'});
+$('#mail').addEventListener('click',()=>{$('#toast').textContent=`Your email app should open with the details filled in. If it does not, press Copy and write to ${MAIL}.`});
 try{const s=JSON.parse(localStorage.getItem('atr-order-3')||'null');if(s&&s.type&&TYPES.some(t=>t.id===s.type))Object.assign(state,{mode:s.mode==='studio'?'studio':'full',city:PLACES.some(p=>p[0]===s.city)?s.city:'Noida',type:s.type,sets:new Set(s.sets||[]),dur:s.dur||'full',add:s.add||{}});else Object.assign(state,preset(TYPES[0]))}catch(e){Object.assign(state,preset(TYPES[0]))}
 const td=new Date();$('#o-date').min=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
 sync();render();
@@ -637,7 +645,7 @@ $('#pf').addEventListener('submit',async e=>{e.preventDefault();const btn=$('#pa
  if(!v('#p-name')||!v('#p-phone')){t.textContent='Add the studio name and a contact number.';return}
  btn.disabled=true;btn.textContent='Sending…';
  try{const j=await api('/api/partners',{studio:v('#p-name'),city:v('#p-city'),phone:v('#p-phone'),link:v('#p-link'),website:$('#p-hp').value});t.textContent=`Received. Reference ${j.ref}. We will be in touch within two working days.`;btn.textContent='Sent ✓'}
- catch(err){t.textContent='Could not send. Please try again in a few minutes.';btn.disabled=false;btn.textContent='Send'}});
+ catch(err){t.textContent=`Could not send. Please email ${MAIL} instead.`;btn.disabled=false;btn.textContent='Send'}});
 
 /* engagement layer */
 $('#brands').innerHTML=[...BRANDS,...BRANDS].map(b=>`<span>${esc(b)}</span>`).join('');

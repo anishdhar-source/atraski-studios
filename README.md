@@ -54,6 +54,8 @@ Then put Nginx in front on port 80/443 and point it to `localhost:3000`.
 
 ## Before going public
 
-- Set the studio WhatsApp number: `const WA=''` in `public/index.html`.
+- Set the studio WhatsApp number: `const WA=''` in `public/index.html`. The WhatsApp button stays hidden until it is set.
+- The contact email is `const MAIL` in `public/index.html` (also in the page text and footer).
+- Productions marked `brief:1` in `TYPES` (Ad Film, Festive Campaign) are sent by email and show no price; the rest can be booked on the page.
 - Replace the sample rates in the booking builder with the real rate card.
 - Confirm each client is happy for their footage to appear on the site.

@@ -85,9 +85,9 @@ app.post('/api/bookings', rateLimit, async (req, res) => {
   doc.status = 'new';
   doc.createdAt = new Date();
   doc.source = { ip: req.ip, ua: str(req.get('user-agent'), 300) };
-  if (!db) return res.status(503).json({ ok: false, error: 'Could not save right now. Please send it on WhatsApp.' });
+  if (!db) return res.status(503).json({ ok: false, error: 'Could not save right now.' });
   try { await db.collection('bookings').insertOne(doc); res.status(201).json({ ok: true, ref: doc.ref }); }
-  catch (e) { console.error('booking insert failed', e); res.status(500).json({ ok: false, error: 'Could not save right now. Please send it on WhatsApp.' }); }
+  catch (e) { console.error('booking insert failed', e); res.status(500).json({ ok: false, error: 'Could not save right now.' }); }
 });
 
 app.post('/api/partners', rateLimit, async (req, res) => {
@@ -99,9 +99,9 @@ app.post('/api/partners', rateLimit, async (req, res) => {
   };
   if (!doc.studio || !phoneOk(doc.phone)) return res.status(400).json({ ok: false, error: 'Add the studio name and a valid phone number.' });
   doc.ref = ref('SP'); doc.status = 'new'; doc.createdAt = new Date();
-  if (!db) return res.status(503).json({ ok: false, error: 'Could not save right now. Please send it on WhatsApp.' });
+  if (!db) return res.status(503).json({ ok: false, error: 'Could not save right now.' });
   try { await db.collection('partners').insertOne(doc); res.status(201).json({ ok: true, ref: doc.ref }); }
-  catch (e) { console.error('partner insert failed', e); res.status(500).json({ ok: false, error: 'Could not save right now. Please apply on WhatsApp.' }); }
+  catch (e) { console.error('partner insert failed', e); res.status(500).json({ ok: false, error: 'Could not save right now.' }); }
 });
 
 // Admin: list latest submissions. Send header  Authorization: Bearer <ADMIN_TOKEN>
