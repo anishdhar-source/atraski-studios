@@ -340,7 +340,7 @@ body[data-v=about] .mini{display:none}
     <div class="setx" id="set-noida"><div class="hd" style="margin-bottom:0"><div><p class="cap">Partner studio · Sector 80, Noida</p><h3 class="W">Asind Studio</h3></div><div><p class="d">Our partner studio. Atraski runs the whole operation here with Asind: bookings, crew, shoot days and delivery. Seven set looks under one roof.</p></div></div></div>
     <nav class="jump" id="jump" aria-label="Sets"></nav>
     <div id="setAll"></div>
-    <div class="setx" id="set-delhi"><div class="hd"><div><p class="cap">Backdrop studio · Delhi</p><h3 class="W">Backdrop<br>Studio</h3></div><div><p class="d">Roller backdrops only, with no built sets. The simple choice for portraits, lookbooks and product on a plain background. Booked as part of a full production.</p><div class="act"><a class="btn" href="#produce" data-city="Delhi">Plan a shoot here</a><span>Quoted per shoot</span></div></div></div></div>
+    <div class="setx" id="set-delhi"><div class="hd"><div><p class="cap">Backdrop studio · Delhi</p><h3 class="W">Backdrop<br>Studio</h3></div><div><p class="d">Roller backdrops only, with no built sets. The simple choice for portraits, lookbooks and product on a plain background. Booked as part of a full production.</p><div class="act"><a class="btn" href="#produce" data-city="Delhi">Plan a shoot here</a><span>Quoted per shoot</span></div></div></div><div id="delhiPh"></div></div>
   </section>
   </div>
 
@@ -528,13 +528,16 @@ $('#work').addEventListener('click',e=>{const t=e.target.closest('.t');if(!t)ret
 const lb=$('#lb');let lbTimer,cur=0;const projects=WORK.filter(w=>!w.welcome&&!w.cta);
 function openLB(id){setView=null;cur=projects.findIndex(p=>p.id===id);paintLB();if(!lb.open)lb.showModal();document.body.style.overflow='hidden'}
 let setView=null;
-function openSet(id,k){setView={s:SETS.find(x=>x.id===id),k};paintLB();if(!lb.open)lb.showModal();document.body.style.overflow='hidden'}
+/* Delhi: photos only, quoted per shoot. Kept out of SETS so it never becomes a bookable set. */
+const DELHI={delhi:true,k:'Backdrop studio · Delhi',n:'Backdrop Studio',d:'Roller backdrops only, with no built sets. The simple choice for portraits, lookbooks and product on a plain background.',ph:[[['d-roller-1.jpg',4/3],['d-roller-2.jpg',4/3]],[['d-roller-3.jpg',4/3],['d-roller-4.jpg',4/3]]],
+ alt:['The Delhi backdrop studio: a white paper backdrop with a light on each side','White paper backdrop pulled down to the floor, with the rollers above it','Patterned warm light across the white backdrop','Close view of the rollers and the lit backdrop']};
+function openSet(id,k){setView={s:id==='delhi'?DELHI:SETS.find(x=>x.id===id),k};paintLB();if(!lb.open)lb.showModal();document.body.style.overflow='hidden'}
 const step=d=>{if(setView){const n=pics(setView.s).length;setView.k=(setView.k+d+n)%n}else cur=(cur+d+projects.length)%projects.length;paintLB()};
 function paintSet(){const {s,k}=setView,a=pics(s);$('#lbm').classList.remove('lo');
- $('#lbm').innerHTML=`<div class="fr on"><img src="${I(a[k])}" alt="${esc(s.n)} set, photo ${k+1}"></div>`;
- $('#lbi').innerHTML=`<p class="cap" style="color:var(--mute)">${esc(s.k)}</p><h2 class="W">${esc(s.n)}</h2><p>${esc(s.d)}</p><dl><dt>Where</dt><dd>Asind Studio, Sector 80, Noida</dd><dt>Rate</dt><dd>From ${inr(s.rate)}/hr, sample rate</dd><dt>Photo</dt><dd>${k+1} of ${a.length}</dd></dl><button class="btn" type="button" id="lbgo">Shoot on this set</button><div class="nav"${a.length<2?' hidden':''}><button class="btn gh" type="button" id="lbp" aria-label="Previous photo">←</button><button class="btn gh" type="button" id="lbn" aria-label="Next photo">→</button></div>`;
+ $('#lbm').innerHTML=`<div class="fr on"><img src="${I(a[k])}" alt="${esc(s.alt?s.alt[k]:`${s.n} set, photo ${k+1}`)}"></div>`;
+ $('#lbi').innerHTML=`<p class="cap" style="color:var(--mute)">${esc(s.k)}</p><h2 class="W">${esc(s.n)}</h2><p>${esc(s.d)}</p><dl><dt>Where</dt><dd>${s.delhi?'Atraski, Delhi':'Asind Studio, Sector 80, Noida'}</dd><dt>Rate</dt><dd>${s.delhi?'Quoted per shoot':`From ${inr(s.rate)}/hr, sample rate`}</dd><dt>Photo</dt><dd>${k+1} of ${a.length}</dd></dl><button class="btn" type="button" id="lbgo">${s.delhi?'Plan a shoot here':'Shoot on this set'}</button><div class="nav"${a.length<2?' hidden':''}><button class="btn gh" type="button" id="lbp" aria-label="Previous photo">←</button><button class="btn gh" type="button" id="lbn" aria-label="Next photo">→</button></div>`;
  $('#lbp').onclick=()=>step(-1);$('#lbn').onclick=()=>step(1);
- $('#lbgo').onclick=()=>{closeLB();bookSet(s.id);location.hash='#produce'}}
+ $('#lbgo').onclick=()=>{closeLB();if(s.delhi){$('#set-delhi [data-city]').click();return}bookSet(s.id);location.hash='#produce'}}
 function paintLB(){clearInterval(lbTimer);if(setView){paintSet();return}const p=projects[cur];
  $('#lbm').innerHTML=p.vid?`<div class="fr on"><video data-src="${p.vid}" poster="${I(p.fr[0])}" muted loop playsinline autoplay aria-label="${esc(p.client+' '+p.title)}"></video></div>`:frames(p.fr,p.client+' '+p.title);
  $('#lbm').classList.toggle('lo',!!p.lo);
@@ -569,6 +572,8 @@ addEventListener('mousemove',e=>{if(fol.classList.contains('on')){fol.style.left
 $('#jump').innerHTML=SETS.map(s=>`<a href="#set-${s.id}">${esc(s.n)}</a>`).join('');
 $('#setAll').innerHTML=SETS.map(s=>{let k=0;return `<section class="setx" id="set-${s.id}" aria-label="${esc(s.n)} set"><div class="hd"><div><p class="cap">${esc(s.k)}</p><h3 class="W">${esc(s.n)}</h3></div><div><p class="d">${esc(s.d)}</p><div class="act"><a class="btn" href="#produce" data-book="${s.id}">Shoot on this set</a><span>From ${inr(s.rate)}/hr, sample rate</span></div></div></div>${s.ph.map(r=>`<div class="prow" style="max-width:${Math.round(r.reduce((t,p)=>t+p[1],0)*700)}px">${r.map(([f,ar])=>`<button type="button" class="${ar>1?'wide':''}" style="flex:${ar} 1 0;aspect-ratio:${ar}" data-set="${s.id}" data-k="${k++}" aria-label="Open photo ${k} of the ${esc(s.n)} set"><img src="${I(f)}" alt="${esc(s.n)} set, photo ${k}" loading="lazy"></button>`).join('')}</div>`).join('')}</section>`}).join('');
 $('#setAll').addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(b)openSet(b.dataset.set,+b.dataset.k)});
+{let k=0;$('#delhiPh').innerHTML=DELHI.ph.map(r=>`<div class="prow" style="max-width:1600px">${r.map(([f,ar])=>`<button type="button" class="wide" style="flex:${ar} 1 0;aspect-ratio:${ar}" data-k="${k}" aria-label="Open photo ${k+1} of the Delhi backdrop studio"><img src="${I(f)}" alt="${esc(DELHI.alt[k++])}" loading="lazy"></button>`).join('')}</div>`).join('')}
+$('#delhiPh').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)openSet('delhi',+b.dataset.k)});
 
 
 /* order builder */
