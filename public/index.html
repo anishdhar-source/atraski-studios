@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atraski Studios</title>
-<meta name="claude:search" content="Production company website for Atraski Studios in a black, full-bleed showreel style: a wall of moving film and photo tiles with small uppercase credits, giant overlaid welcome titles and a floating pill menu. Visitors open projects by partner production house Azure Pictures and partner studio Asind Studio, browse partners and the five Noida shoot sets, build a production order with a live estimate, and send it on WhatsApp.">
+<meta name="claude:search" content="Production company website for Atraski Studios in a black, full-bleed showreel style: a wall of moving film and photo tiles with small uppercase credits, giant overlaid welcome titles and a floating pill menu. Visitors watch the work, see Asind Studio in Noida (partner studio, run by Atraski) and the Delhi backdrop studio, meet ad film partner Azure Pictures, and book a full production or, in Noida, the studio only.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -92,15 +92,18 @@ button{font:inherit;color:inherit}
 .follow.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .follow img{width:100%;height:100%;object-fit:cover}
 @media(hover:none){.follow{display:none}}
-.pdet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:40px}
+.pdet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:40px}
 .pd{background:#0d0d0d;padding:26px 24px 28px;scroll-margin-top:40px}
 .pd h3{font:700 18px/1.15 var(--head);text-transform:uppercase;margin:12px 0 10px}
 .pd p{color:#b3b3b3;margin:0 0 14px}
+.pd img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:22px}
+.pd .lk{display:inline-block;margin-top:16px;color:#fff;font-size:14px;text-decoration:underline}
 .pd ul{margin:0;padding:0;list-style:none;font-size:14px}
 .pd li{padding:7px 0;border-top:1px solid #1f1f1f}
 @media(max-width:860px){.pdet{grid-template-columns:1fr}}
 
 /* sets */
+#setAll h3{font-size:clamp(26px,3.6vw,54px)}
 .jump{display:flex;flex-wrap:wrap;gap:8px;padding:clamp(28px,4vw,48px) max(5vw,18px) 0}
 .jump a{border:1px solid #333;border-radius:999px;padding:11px 18px;font-size:13px;font-weight:600;text-decoration:none;color:#fff}
 .jump a:hover{border-color:#fff}
@@ -173,7 +176,7 @@ input:focus,select:focus,textarea:focus{border-color:#fff;outline:none}
 /* about */
 .manifesto{font:700 clamp(23px,2.9vw,42px)/1.18 var(--head);max-width:24ch;margin:0 0 50px;text-wrap:balance}
 .manifesto em{font-style:normal;color:#5a5a5a}
-.cities{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.cities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
 .ci{padding:22px 18px 26px 0;border-bottom:1px solid var(--line)}
 .ci .W{font-size:clamp(17px,2.05vw,31px);color:#4a4a4a;overflow-wrap:anywhere}
 .ci.live .W,.ci.open .W{color:#fff}
@@ -181,13 +184,12 @@ input:focus,select:focus,textarea:focus{border-color:#fff;outline:none}
 .ci .cap span{color:#666}
 .ci.live .cap{color:#ff6a50}
 @media(max-width:800px){.cities{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.own{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(60px,8vw,110px);padding-top:clamp(40px,5vw,70px);border-top:1px solid var(--line)}
-.own h3{font:700 clamp(26px,3.3vw,46px)/1 var(--head);text-transform:uppercase;margin:0 0 18px}
-.own p{color:#b3b3b3;max-width:48ch}
-.own ul{padding:0;margin:20px 0 0;list-style:none}
-.own li{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:14px}
-.own li b{min-width:7em}
-@media(max-width:860px){.own{grid-template-columns:1fr}}
+.join{margin:44px 0 0 auto;max-width:300px;font-size:13px;color:var(--mute)}
+.join summary{cursor:pointer;text-align:right;padding:8px 0;list-style:none}.join summary::-webkit-details-marker{display:none}
+.join summary:hover,.join[open] summary{color:#fff}
+.join p{margin:4px 0 14px}
+.join .fields{grid-template-columns:1fr;gap:10px}
+.join .btn{min-height:42px;padding:0 18px;margin-top:12px}
 .brands{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:20px}
 .brands span{font:700 clamp(16px,1.7vw,24px) var(--head);text-transform:uppercase;color:#6a6a6a;transition:color .2s}
 .brands span:hover{color:#fff}
@@ -327,30 +329,33 @@ body[data-v=about] .mini{display:none}
   <div data-view="studio">
   <section class="screen" id="studio" style="padding-bottom:0">
     <div class="wrap">
-      <div class="kick"><h2 class="W">The studio</h2><p>Our sets are in Noida, run by our own team from booking to wrap. Shooting in another city? <a href="#produce" id="enqGo" style="color:#fff;text-decoration:underline">Send a production enquiry</a>.</p></div>
+      <div class="kick"><h2 class="W">The studios</h2><p>Two studios, one production team. <a href="#set-noida" style="color:#fff;text-decoration:underline">Asind Studio in Noida</a> for built sets, and a <a href="#set-delhi" style="color:#fff;text-decoration:underline">backdrop studio in Delhi</a> for clean, simple frames.</p></div>
     </div>
   <section class="stats" aria-label="In numbers">
     <div class="stat"><b data-to="151" data-suf="+">151+</b><span>Projects shot on our sets</span></div>
     <div class="stat"><b data-to="25" data-suf="k">25k</b><span>Photos delivered</span></div>
     <div class="stat"><b data-to="7" data-suf="">7</b><span>Set looks</span></div>
-    <div class="stat"><b data-to="3" data-suf="">3</b><span>Partners, one call sheet</span></div>
+    <div class="stat"><b data-to="2" data-suf="">2</b><span>Studios, Noida and Delhi</span></div>
   </section>
+    <div class="setx" id="set-noida"><div class="hd" style="margin-bottom:0"><div><p class="cap">Partner studio · Sector 80, Noida</p><h3 class="W">Asind Studio</h3></div><div><p class="d">Our partner studio. Atraski runs the whole operation here with Asind: bookings, crew, shoot days and delivery. Seven set looks under one roof.</p></div></div></div>
     <nav class="jump" id="jump" aria-label="Sets"></nav>
     <div id="setAll"></div>
+    <div class="setx" id="set-delhi"><div class="hd"><div><p class="cap">Backdrop studio · Delhi</p><h3 class="W">Backdrop<br>Studio</h3></div><div><p class="d">Roller backdrops only, with no built sets. The simple choice for portraits, lookbooks and product on a plain background. Booked as part of a full production.</p><div class="act"><a class="btn" href="#produce" data-city="Delhi">Plan a shoot here</a><span>Quoted per shoot</span></div></div></div></div>
   </section>
   </div>
 
   <div data-view="produce">
   <section class="screen" id="produce">
     <div class="wrap">
-      <div class="kick"><h2 class="W">Book a<br>production</h2><p>Tell us what you need to shoot. Our sets are in Noida, and the estimate updates as you go. For any other city, send an enquiry and we reply with a plan and a quote.</p></div>
+      <div class="kick"><h2 class="W">Book a<br>production</h2><p>Tell us what you want to make. We plan it, crew it, shoot it and deliver it, from ad films to catalogue days.</p></div>
       <div class="prod">
         <form id="of" novalidate>
-          <div class="step"><h3><b>1</b>Where</h3><div class="opts" id="f-city"></div><div class="fields" id="f-other" style="margin-top:12px" hidden><label class="full">Which city?<input type="text" id="o-city" maxlength="60" autocomplete="address-level2"></label></div></div>
-          <div class="step"><h3><b>2</b>The production</h3><div class="opts" id="f-type"></div></div>
-          <div class="step"><h3><b>3</b><span id="s-time">Sets and time</span></h3><p class="fine" id="noset" style="margin:0 0 12px" hidden>Our sets are in Noida only. For this city, tell us what you need and we will plan the production with you.</p><div class="picks" id="f-sets" style="margin-bottom:10px"></div><div class="opts" id="f-dur"></div></div>
-          <div class="step"><h3><b>4</b>Crew and post</h3><div class="qg" id="f-add"></div><p class="fine" id="modelnote" style="margin-top:16px">Need models? They are booked separately on <a href="https://atraskifashion.com/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Atraski Fashion</a>.</p></div>
-          <div class="step"><h3><b>5</b>You</h3>
+          <div class="step"><h3><b>1</b>Booking</h3><div class="opts" id="f-mode"></div></div>
+          <div class="step" id="st-city"><h3><b>2</b>Where</h3><div class="opts" id="f-city"></div></div>
+          <div class="step" id="st-type"><h3><b>3</b>The production</h3><div class="opts" id="f-type"></div><p class="fine" id="adnote" style="margin:14px 0 0" hidden>Ad films are made with our partner, Azure Pictures. Tell us the idea in the brief and we reply with a plan and a quote.</p></div>
+          <div class="step"><h3><b>4</b><span id="s-time">Sets and time</span></h3><p class="fine" id="noset" style="margin:0 0 12px" hidden>Our Delhi studio has roller backdrops only. For built sets, choose Noida.</p><div class="picks" id="f-sets" style="margin-bottom:10px"></div><div class="opts" id="f-dur"></div></div>
+          <div class="step" id="st-crew"><h3><b>5</b>Crew and post</h3><div class="qg" id="f-add"></div><p class="fine" id="modelnote" style="margin-top:16px">Need models? They are booked separately on <a href="https://atraskifashion.com/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Atraski Fashion</a>.</p></div>
+          <div class="step"><h3><b>6</b>You</h3>
             <div class="fields">
               <label>Name<input type="text" id="o-name" autocomplete="name"></label>
               <label>Brand<input type="text" id="o-brand" autocomplete="organization"></label>
@@ -380,38 +385,18 @@ body[data-v=about] .mini{display:none}
 
   <section class="screen" id="about">
     <div class="wrap">
-      <p class="manifesto">We don't rent studios. <em>We run them.</em> From the first WhatsApp to the final cut, one team owns your shoot, in every city we open.</p>
+      <p class="manifesto">We don't rent studios. <em>We run them.</em> From the first WhatsApp to the final cut, one team owns your shoot.</p>
       </div></section>
   <section class="screen" id="partners" style="border-top:0;padding-top:0">
     <div class="wrap">
-      <div class="kick"><h2 class="W">Partners</h2><p>One production company, a network of specialists. Each partner is exclusive in its city and works under one Atraski call sheet.</p></div>
+      <div class="kick"><h2 class="W">Partners</h2><p>Azure Pictures for ad films. Asind Studio for the space. Atraski Studios runs the production.</p></div>
       <div class="roster" id="roster"></div>
       <div class="pdet" id="pdet"></div>
     </div>
   </section>
   <section class="screen" style="border-top:0;padding-top:0"><div class="wrap">
-      <div class="kick" style="margin-bottom:24px"><p class="cap" style="color:var(--mute)">Where we shoot</p><p>Our sets are in Noida. For a shoot in any other city, send us a production enquiry.</p></div>
+      <div class="kick" style="margin-bottom:24px"><p class="cap" style="color:var(--mute)">Where we shoot</p><p>Built sets in Noida, roller backdrops in Delhi.</p></div>
       <div class="cities" id="cities"></div>
-      <div class="own">
-        <div>
-          <h3>Own a studio in<br>a new city?</h3>
-          <p>Not an app, not a marketplace. We partner with one great studio per city. You keep the space and your name. We bring the bookings and run every shoot, on a revenue share.</p>
-          <ul><li><b>You bring</b><span>A studio with at least two sets, power backup and a green room.</span></li><li><b>We run</b><span>Sales, bookings, crew, talent, shoot days, payments and reporting.</span></li></ul>
-        </div>
-        <form id="pf" novalidate>
-          <div class="fields">
-            <label>Studio name<input type="text" id="p-name"></label>
-            <label>City<select id="p-city"></select></label>
-            <label>Sets<input type="text" id="p-sets" inputmode="numeric" placeholder="3"></label>
-            <label>Floor area, sq ft<input type="text" id="p-area" inputmode="numeric" placeholder="2500"></label>
-            <label class="full">Contact number<input type="tel" id="p-phone"></label>
-            <label class="full">Instagram or website<input type="text" id="p-link" placeholder="@yourstudio"></label>
-          </div>
-          <input type="text" name="website" id="p-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-          <div class="acts" style="margin-top:16px"><button class="btn" type="submit" id="papply">Apply</button><a class="btn gh" id="pwa" href="#" target="_blank" rel="noopener">Apply on WhatsApp</a><button class="btn gh" type="button" id="pcopy">Copy</button></div>
-          <div class="toast" id="ptoast" role="status"></div>
-        </form>
-      </div>
       <div style="margin-top:clamp(60px,8vw,110px)">
         <p class="cap" style="color:var(--mute)">Brands our network has made work for</p>
         <div class="bm"><div class="brands" id="brands"></div></div>
@@ -422,15 +407,29 @@ body[data-v=about] .mini{display:none}
   <p class="W">Lights.<br>Booked.<br>Shot.</p>
   <img class="flogo" src="img/atraski-logo.png" alt="Atraski Studios">
   <div class="fcols">
-    <div><b>Studio</b>Atraski Studios<br>Sector 80, Noida</div>
+    <div><b>Studios</b>Asind Studio, Sector 80, Noida<br>Backdrop studio, Delhi</div>
     <div><b>Office</b>Atraski Studios<br>Chittaranjan Park, New Delhi</div>
     <div><b>Partners</b><a href="https://www.instagram.com/_azure_pictures_studio/" target="_blank" rel="noopener">Azure Pictures</a><a href="https://asind.in" target="_blank" rel="noopener">Asind Studio</a><a href="https://atraski.com" target="_blank" rel="noopener">At Buzz by Atraski</a></div>
     <div><b>Hours</b>Mon to Sat, 10 am to 6 pm<br>Late calls on request</div>
   </div>
+  <details class="join"><summary>Own a studio? Partner with us</summary>
+    <p>We are looking for partner studios in Kolkata, Mumbai, Bangalore and Hyderabad.</p>
+    <form id="pf" novalidate>
+      <div class="fields">
+        <label>Studio name<input type="text" id="p-name"></label>
+        <label>City<select id="p-city"><option>Kolkata</option><option>Mumbai</option><option>Bangalore</option><option>Hyderabad</option></select></label>
+        <label>Contact number<input type="tel" id="p-phone" autocomplete="tel"></label>
+        <label>Instagram or website<input type="text" id="p-link"></label>
+      </div>
+      <input type="text" name="website" id="p-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <button class="btn gh" type="submit" id="papply">Send</button>
+      <div class="toast" id="ptoast" role="status"></div>
+    </form>
+  </details>
 </footer>
   </div>
 </main>
-<p class="mini cap"><span>© 2026 Atraski Studios</span><span>Sets in Noida · Production enquiries elsewhere · Mon to Sat, 10 to 6</span></p>
+<p class="mini cap"><span>© 2026 Atraski Studios</span><span>Asind Studio, Noida · Backdrop studio, Delhi · Mon to Sat, 10 to 6</span></p>
 
 <dialog id="lb" aria-label="Project">
   <button class="x" type="button" id="lbx" aria-label="Close">✕</button>
@@ -451,7 +450,7 @@ const WORK=[
  {id:'ethnic',title:'The look film',type:'Fashion film',vid:'vid/ethnic.mp4',fr:['p-ethnic.jpg'],g:'1/1/9/5',m:'f',d:'A blush lehenga, a panelled wall and a slow turn. The hero look film for an ethnic wear drop, shot on our fashion set.',client:'Ethnic wear label',by:'Atraski Studios',made:'Shot and edited by Atraski Studios',preset:'fest'},
  {id:'pour',title:'Pink pour',type:'Product film',vid:'vid/pour.mp4',fr:['p-pour.jpg'],g:'1/5/9/9',m:'h',d:'A rose gel poured over the hero bottle, shot locked-off for a seamless loop. The opener of a bodywash launch.',client:'Bath Alchemy',by:'Atraski Studios',made:'Shot and edited by Atraski Studios',preset:'product'},
  {id:'towel',title:'After the shower',type:'Lifestyle',vid:'vid/towel.mp4',fr:['p-towel.jpg'],g:'1/9/5/13',m:'h',d:'The lifestyle cut of the bodywash launch: a towel, a sofa and soft window light.',client:'Bath Alchemy',by:'Atraski Studios',made:'Shot and edited by Atraski Studios',preset:'product'},
- {id:'coord',client:'Atraski Studios',title:'The orange co-ord',by:'Atraski Studios',vid:'vid/asind-coord.mp4',fr:['coord-poster.jpg'],g:'5/9/9/13',m:'f',type:'Fashion film',d:'One look, three sets: the cane chair, the stool and the plaster wall. A co-ord edit shot as stills and motion in a single studio day.',made:'Shot at Atraski Studios, Noida',preset:'cat'},
+ {id:'coord',client:'Atraski Studios',title:'The orange co-ord',by:'Atraski Studios',vid:'vid/asind-coord.mp4',fr:['coord-poster.jpg'],g:'5/9/9/13',m:'f',type:'Fashion film',d:'One look, three sets: the cane chair, the stool and the plaster wall. A co-ord edit shot as stills and motion in a single studio day.',made:'Shot at Asind Studio, Noida',preset:'cat'},
  {id:'w-product',band:1,label:'Product, in motion',tri:[{v:'vid/drip.mp4',p:'p-drip.jpg'},{v:'vid/gel.mp4',p:'p-gel.jpg'},{v:'vid/roses.mp4',p:'p-roses.jpg'}],fr:['p-gel.jpg'],g:'9/1/13/13',go:'#produce'},
  {id:'lather',title:'Lather',type:'Product film',vid:'vid/lather.mp4',fr:['p-lather.jpg'],g:'13/1/19/4',m:'h',d:'Hands, foam and a dark backdrop: the texture shots for the bodywash launch.',client:'Bath Alchemy',by:'Atraski Studios',made:'Shot and edited by Atraski Studios',preset:'product'},
  {id:'zk-bench',title:'Bench talk',type:'Web series',vid:'vid/zk-bench.mp4',fr:['p-zk-bench.jpg'],g:'13/4/19/9',m:'h',d:'An episode of the app\'s short-form series: friends, a park bench and the password problem everyone has.',client:'Zokrypt',by:'At Buzz by Atraski',made:'Creative by At Buzz, production by Atraski',preset:'custom'},
@@ -467,9 +466,8 @@ const WORK=[
  {id:'cta',cta:1,g:'29/9/34/13',go:'#produce'}
 ];
 const PARTNERS=[
- {n:'Azure Pictures',r:'Production partner',c:'India\'s metros',img:'az3c.jpg',d:'A production house working across India\'s largest metros, handling creative, casting and production for brand films, campaigns and series.',l:['Brand films and ad films','Casting and talent','Short-form series for StoryTV and VerticalTV']},
- {n:'Asind Studio',r:'Partner studio',c:'Sector 80, Noida',img:'1972.jpg',d:'A shoot studio with seven set looks, and a collective of photographers and retouchers. Our first studio collaboration, run by Atraski from booking to execution.',l:['Rustic plaster, arch steps, blue wall, sand garden, niche wall, bedroom, white corner','Photography and retouching','151+ projects, 25k photos delivered']},
- {n:'At Buzz',r:'Creative agency',c:'Delhi · Kolkata',img:'ab-kaftan.jpg',d:'Atraski\'s creative, social and performance agency. It plans the content, and our productions make it.',l:['Concepts and content calendars','Social media and ads','Edits and post']}
+ {n:'Azure Pictures',r:'Ad film partner',c:'India\'s metros',img:'az3c.jpg',d:'Our partner for ad films. Azure Pictures is a production house working across India\'s largest metros, and we make ad films together.',l:['Ad films and brand films','Creative and casting','Production'],u:['https://www.instagram.com/_azure_pictures_studio/','See Azure Pictures on Instagram']},
+ {n:'Asind Studio',r:'Partner studio',c:'Sector 80, Noida',img:'s-rustic-1.jpg',d:'Our partner studio in Noida. Atraski runs the entire studio operation in partnership with Asind, from booking to delivery.',l:['Seven set looks','Photography and retouching','151+ projects, 25k photos delivered'],u:['#set-noida','See the studio']}
 ];
 /* one entry per real set; ph = rows of [photo, width/height] so each row fills the page without cropping */
 const SETS=[
@@ -489,11 +487,11 @@ const TYPES=[
  {id:'found',n:'Founder Series',s:'Interviews and reels',sets:['niche'],dur:'half',add:{vid:1,mua:1,reels:6}},
  {id:'creator',n:'Creator Pack',s:'Content day',sets:['blue'],dur:'half',add:{reels:4}},
  {id:'product',n:'Product Shoot',s:'Packshots',sets:['white'],dur:'half',add:{ph:1,stills:30}},
- {id:'custom',n:'Brand Film',s:'Concept to final cut',sets:[],dur:'full',add:{}}
+ {id:'custom',n:'Ad Film',s:'With Azure Pictures',sets:[],dur:'full',add:{}}
 ];
 const DUR=[{id:'half',n:'Half day',s:'4 hours',h:4,f:1},{id:'full',n:'Full day',s:'8 hours, 10% off',h:8,f:.9}];
 const ADD=[{id:'ph',n:'Photographer',u:'per day',r:8000,day:1},{id:'vid',n:'Videographer',u:'per day',r:10000,day:1},{id:'mua',n:'Hair and makeup',u:'per day',r:5000,day:1},{id:'sty',n:'Stylist',u:'per day',r:5000,day:1},{id:'stills',n:'Retouched stills',u:'per image',r:250,step:10},{id:'reels',n:'Edited reels',u:'per reel',r:1500}];
-const CITIES=[{c:'Noida',t:'Sets live',st:'live'},...['Delhi','Kolkata','Mumbai','Bengaluru','Hyderabad','Pune','Chennai'].map(c=>({c,t:'Production enquiry'}))];
+const CITIES=[{c:'Noida',t:'Asind Studio · built sets',st:'live'},{c:'Delhi',t:'Backdrop studio · rollers',st:'live'}];
 const BRANDS=['Bath Alchemy','Defence Bakery','Zokrypt','Kozu','The Pant Project','StoryTV','VerticalTV','Shein','Zerqo','B Sirkar Jewellers','Mio Amore','YouGlo','Bonn','Mespee'];
 
 const media=(w,alt)=>w.tri&&typeof w.tri[0]==='object'?`<div class="fr on vf tri">${w.tri.map(x=>`<video data-src="${x.v}" poster="${I(x.p)}" muted loop playsinline preload="metadata" aria-hidden="true"></video>`).join('')}</div>`:w.tri&&!w.vid?`<div class="fr on vf tri">${w.tri.map(f=>`<img src="${I(f)}" alt="">`).join('')}</div>`:w.tri?`<div class="fr on vf tri">${w.tri.map(t=>`<video data-src="${w.vid}" muted loop playsinline preload="metadata" data-t0="${t}" aria-hidden="true"></video>`).join('')}</div>`:w.vid?`<div class="fr on vf"><video data-src="${w.vid}" poster="${I(w.fr[0])}" muted loop playsinline preload="metadata" aria-label="${esc(alt)}"${w.t0?` data-t0="${w.t0}"`:''}></video></div>`:frames(w.fr,alt);
@@ -503,7 +501,7 @@ const frames=(list,alt)=>list.map((f,i)=>`<div class="fr${i?'':' on'}"><img src=
 const GA=w=>` style="--g:${w.g}"`;
 const lab=w=>w.cta?'Book a shoot':w.band?w.label:`${w.client} · ${w.title}`;
 $('#work').innerHTML=WORK.map(w=>w.cta
- ?`<button type="button" class="t cta" data-go="${w.go}" data-label="Start"${GA(w)}><span class="cap">Films, campaigns, catalogue</span><span class="W">Book a<br>shoot →</span></button>`
+ ?`<button type="button" class="t cta" data-go="${w.go}" data-label="Start"${GA(w)}><span class="cap">Ad films, campaigns, catalogue</span><span class="W">Book a<br>shoot →</span></button>`
  :`<button type="button" class="t${w.band?' band':` m-${w.m}`}${w.lo?' lo':''}"${w.band?` data-go="${w.go}"`:` data-w="${w.id}"`} data-label="${esc(lab(w))}"${GA(w)} aria-label="${esc(lab(w))}"><span class="mw">${media(w,lab(w))}</span><span class="tc cap">${w.band?esc(w.label)+' →':`${esc(w.client)}<span>${esc(w.title)} · ${esc(w.type)}</span>`}</span></button>`).join('');
 const setFr=(t,k)=>{const fr=t.querySelectorAll('.fr'),sg=t.querySelectorAll('.segs i');k=(k+fr.length)%fr.length;t._k=k;fr.forEach((f,i)=>f.classList.toggle('on',i===k));sg.forEach((x,i)=>x.classList.toggle('on',i===k))};
 const cyc=new Map();
@@ -534,7 +532,7 @@ function openSet(id,k){setView={s:SETS.find(x=>x.id===id),k};paintLB();if(!lb.op
 const step=d=>{if(setView){const n=pics(setView.s).length;setView.k=(setView.k+d+n)%n}else cur=(cur+d+projects.length)%projects.length;paintLB()};
 function paintSet(){const {s,k}=setView,a=pics(s);$('#lbm').classList.remove('lo');
  $('#lbm').innerHTML=`<div class="fr on"><img src="${I(a[k])}" alt="${esc(s.n)} set, photo ${k+1}"></div>`;
- $('#lbi').innerHTML=`<p class="cap" style="color:var(--mute)">${esc(s.k)}</p><h2 class="W">${esc(s.n)}</h2><p>${esc(s.d)}</p><dl><dt>Where</dt><dd>Sector 80, Noida</dd><dt>Rate</dt><dd>From ${inr(s.rate)}/hr, sample rate</dd><dt>Photo</dt><dd>${k+1} of ${a.length}</dd></dl><button class="btn" type="button" id="lbgo">Book this set</button><div class="nav"${a.length<2?' hidden':''}><button class="btn gh" type="button" id="lbp" aria-label="Previous photo">←</button><button class="btn gh" type="button" id="lbn" aria-label="Next photo">→</button></div>`;
+ $('#lbi').innerHTML=`<p class="cap" style="color:var(--mute)">${esc(s.k)}</p><h2 class="W">${esc(s.n)}</h2><p>${esc(s.d)}</p><dl><dt>Where</dt><dd>Asind Studio, Sector 80, Noida</dd><dt>Rate</dt><dd>From ${inr(s.rate)}/hr, sample rate</dd><dt>Photo</dt><dd>${k+1} of ${a.length}</dd></dl><button class="btn" type="button" id="lbgo">Shoot on this set</button><div class="nav"${a.length<2?' hidden':''}><button class="btn gh" type="button" id="lbp" aria-label="Previous photo">←</button><button class="btn gh" type="button" id="lbn" aria-label="Next photo">→</button></div>`;
  $('#lbp').onclick=()=>step(-1);$('#lbn').onclick=()=>step(1);
  $('#lbgo').onclick=()=>{closeLB();bookSet(s.id);location.hash='#produce'}}
 function paintLB(){clearInterval(lbTimer);if(setView){paintSet();return}const p=projects[cur];
@@ -563,85 +561,85 @@ addEventListener('hashchange',()=>{route();if(typeof kick==='function')setTimeou
 /* roster */
 const fol=$('#follow');
 $('#roster').innerHTML=PARTNERS.map((p,i)=>`<a class="ro" href="#pd-${i}" data-img="${I(p.img)}"><span class="W">${esc(p.n)}</span><span class="cap"><b>${esc(p.r)}</b>${esc(p.c)}</span></a>`).join('');
-$('#pdet').innerHTML=PARTNERS.map((p,i)=>`<div class="pd" id="pd-${i}"><p class="cap" style="color:var(--mute)">${esc(p.r)}</p><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+$('#pdet').innerHTML=PARTNERS.map((p,i)=>`<div class="pd" id="pd-${i}"><img src="${I(p.img)}" alt="" loading="lazy"><p class="cap" style="color:var(--mute)">${esc(p.r)}</p><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="lk" href="${p.u[0]}"${p.u[0][0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(p.u[1])}</a></div>`).join('');
 $$('#roster .ro').forEach(r=>{r.addEventListener('mouseenter',()=>{fol.innerHTML=`<img src="${r.dataset.img}" alt="">`;fol.classList.add('on')});r.addEventListener('mouseleave',()=>fol.classList.remove('on'))});
 addEventListener('mousemove',e=>{if(fol.classList.contains('on')){fol.style.left=e.clientX+'px';fol.style.top=e.clientY+'px'}},{passive:true});
 
 /* sets */
 $('#jump').innerHTML=SETS.map(s=>`<a href="#set-${s.id}">${esc(s.n)}</a>`).join('');
-$('#setAll').innerHTML=SETS.map(s=>{let k=0;return `<section class="setx" id="set-${s.id}" aria-label="${esc(s.n)} set"><div class="hd"><div><p class="cap">${esc(s.k)}</p><h3 class="W">${esc(s.n)}</h3></div><div><p class="d">${esc(s.d)}</p><div class="act"><a class="btn" href="#produce" data-book="${s.id}">Book this set</a><span>From ${inr(s.rate)}/hr, sample rate</span></div></div></div>${s.ph.map(r=>`<div class="prow" style="max-width:${Math.round(r.reduce((t,p)=>t+p[1],0)*700)}px">${r.map(([f,ar])=>`<button type="button" class="${ar>1?'wide':''}" style="flex:${ar} 1 0;aspect-ratio:${ar}" data-set="${s.id}" data-k="${k++}" aria-label="Open photo ${k} of the ${esc(s.n)} set"><img src="${I(f)}" alt="${esc(s.n)} set, photo ${k}" loading="lazy"></button>`).join('')}</div>`).join('')}</section>`}).join('');
+$('#setAll').innerHTML=SETS.map(s=>{let k=0;return `<section class="setx" id="set-${s.id}" aria-label="${esc(s.n)} set"><div class="hd"><div><p class="cap">${esc(s.k)}</p><h3 class="W">${esc(s.n)}</h3></div><div><p class="d">${esc(s.d)}</p><div class="act"><a class="btn" href="#produce" data-book="${s.id}">Shoot on this set</a><span>From ${inr(s.rate)}/hr, sample rate</span></div></div></div>${s.ph.map(r=>`<div class="prow" style="max-width:${Math.round(r.reduce((t,p)=>t+p[1],0)*700)}px">${r.map(([f,ar])=>`<button type="button" class="${ar>1?'wide':''}" style="flex:${ar} 1 0;aspect-ratio:${ar}" data-set="${s.id}" data-k="${k++}" aria-label="Open photo ${k} of the ${esc(s.n)} set"><img src="${I(f)}" alt="${esc(s.n)} set, photo ${k}" loading="lazy"></button>`).join('')}</div>`).join('')}</section>`}).join('');
 $('#setAll').addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(b)openSet(b.dataset.set,+b.dataset.k)});
 
 
 /* order builder */
-const state={city:'Noida',type:'cat',sets:new Set(),dur:'full',add:{}};
+const state={mode:'full',city:'Noida',type:'cat',sets:new Set(),dur:'full',add:{}};
 const preset=t=>({type:t.id,sets:new Set(t.sets),dur:t.dur,add:{...t.add}});
 const dayR=(a,q)=>a.day?q*a.r*(state.dur==='half'?.6:1):q*a.r;
-/* sets exist in Noida only; every other city is a production enquiry with no set and no price */
-const PLACES=[['Noida','Book our sets'],['Delhi','Enquiry'],['Kolkata','Enquiry'],['Mumbai','Enquiry'],['Other','Another city']];
-const enq=()=>state.city!=='Noida';
-const cityName=()=>state.city==='Other'?$('#o-city').value.trim()||'Another city':state.city;
-$('#f-city').innerHTML=PLACES.map(([c,s])=>`<label class="opt"><input type="radio" name="city" value="${c}"><span>${c==='Other'?s:c}<small>${c==='Other'?'Enquiry':s}</small></span></label>`).join('');
+/* full production first; studio-only bookings are for Asind Studio, Noida. Delhi is roller backdrops, quoted per shoot */
+const MODES=[['full','Full production','We plan, crew and shoot it'],['studio','Studio only','Asind Studio, Noida']];
+const PLACES=[['Noida','Asind Studio, built sets'],['Delhi','Backdrop studio']];
+const solo=()=>state.mode==='studio',enq=()=>!solo()&&state.city!=='Noida',adf=()=>!solo()&&state.type==='custom';
+const cityName=()=>solo()?'Noida':state.city;
+const prodName=()=>solo()?'Studio only':TYPES.find(t=>t.id===state.type).n;
+$('#f-mode').innerHTML=MODES.map(([id,n,s])=>`<label class="opt"><input type="radio" name="mode" value="${id}"><span>${n}<small>${s}</small></span></label>`).join('');
+$('#f-city').innerHTML=PLACES.map(([c,s])=>`<label class="opt"><input type="radio" name="city" value="${c}"><span>${c}<small>${s}</small></span></label>`).join('');
 $('#f-type').innerHTML=TYPES.map(t=>`<label class="opt"><input type="radio" name="type" value="${t.id}"><span>${esc(t.n)}<small>${esc(t.s)}</small></span></label>`).join('');
 $('#f-sets').innerHTML=SETS.map(s=>`<label class="opt"><input type="checkbox" name="set" value="${s.id}"><span><img src="${I(pics(s)[0])}" alt="" loading="lazy"><b>${esc(s.n)}</b><small>${inr(s.rate)}/hr</small></span></label>`).join('');
 $('#f-dur').innerHTML=DUR.map(d=>`<label class="opt"><input type="radio" name="dur" value="${d.id}"><span>${esc(d.n)}<small>${esc(d.s)}</small></span></label>`).join('');
 $('#f-add').innerHTML=ADD.map(a=>`<div class="q"><label for="q-${a.id}">${esc(a.n)}<small>${inr(a.r)} ${esc(a.u)}</small></label><button type="button" data-q="${a.id}" data-d="-1" aria-label="Fewer: ${esc(a.n)}">−</button><output id="q-${a.id}">0</output><button type="button" data-q="${a.id}" data-d="1" aria-label="More: ${esc(a.n)}">+</button></div>`).join('');
-function applyPreset(id){Object.assign(state,preset(TYPES.find(t=>t.id===id)));sync();render()}
-function sync(){$$('[name=city]').forEach(i=>i.checked=i.value===state.city);$$('[name=type]').forEach(i=>i.checked=i.value===state.type);$$('[name=set]').forEach(i=>i.checked=state.sets.has(i.value));$$('[name=dur]').forEach(i=>i.checked=i.value===state.dur)}
-function lines(){const d=DUR.find(x=>x.id===state.dur),L=[];if(!enq())state.sets.forEach(id=>{const s=SETS.find(x=>x.id===id);if(s)L.push([`${s.n} set · ${d.h} hrs`,s.rate*d.h*d.f])});ADD.forEach(a=>{const q=state.add[a.id]||0;if(q)L.push([`${a.n} × ${q}`,enq()?null:dayR(a,q)])});return L}
+function applyPreset(id){state.mode='full';Object.assign(state,preset(TYPES.find(t=>t.id===id)));sync();render()}
+function sync(){$$('[name=mode]').forEach(i=>i.checked=i.value===state.mode);$$('[name=city]').forEach(i=>i.checked=i.value===state.city);$$('[name=type]').forEach(i=>i.checked=i.value===state.type);$$('[name=set]').forEach(i=>i.checked=state.sets.has(i.value));$$('[name=dur]').forEach(i=>i.checked=i.value===state.dur)}
+function lines(){const d=DUR.find(x=>x.id===state.dur),L=[];if(enq()&&!adf())L.push([`Backdrop studio, Delhi · ${d.h} hrs`,null]);if(!enq())state.sets.forEach(id=>{const s=SETS.find(x=>x.id===id);if(s)L.push([`${s.n} set · ${d.h} hrs`,s.rate*d.h*d.f])});if(!solo())ADD.forEach(a=>{const q=state.add[a.id]||0;if(q)L.push([`${a.n} × ${q}`,enq()?null:dayR(a,q)])});return L}
 const total=()=>lines().reduce((s,l)=>s+l[1],0);
-function text(){const T=TYPES.find(t=>t.id===state.type),v=id=>$(id).value.trim();
- return [enq()?`Production enquiry: Atraski Studios`:`New production: Atraski Studios`,`City: ${cityName()}`,`Production: ${T.n}`,`Duration: ${DUR.find(x=>x.id===state.dur).n}`,...lines().map(l=>l[1]==null?`• ${l[0]}`:`• ${l[0]}: ${inr(l[1])}`),enq()?'Quote: on enquiry':`Estimate (sample rates, before GST): ${state.type==='custom'&&!lines().length?'quote on brief':inr(total())}`,`Date: ${v('#o-date')||'flexible'}`,`Name: ${v('#o-name')||'-'}`,`Brand: ${v('#o-brand')||'-'}`,`Phone: ${v('#o-phone')||'-'}`,`Brief: ${v('#o-brief')||'-'}`].join('\n')}
+function text(){const v=id=>$(id).value.trim();
+ return [`${solo()?'Studio booking':'New production'}: Atraski Studios`,`City: ${cityName()}`,`Production: ${prodName()}`,`Duration: ${DUR.find(x=>x.id===state.dur).n}`,...lines().map(l=>l[1]==null?`• ${l[0]}`:`• ${l[0]}: ${inr(l[1])}`),enq()?'Quote: on request':`Estimate (sample rates, before GST): ${adf()&&!lines().length?'quote on brief':inr(total())}`,`Date: ${v('#o-date')||'flexible'}`,`Name: ${v('#o-name')||'-'}`,`Brand: ${v('#o-brand')||'-'}`,`Phone: ${v('#o-phone')||'-'}`,`Brief: ${v('#o-brief')||'-'}`].join('\n')}
+const bookLabel=()=>solo()?'Book the studio':enq()?'Request a quote':'Book this shoot';
 function render(){ADD.forEach(a=>$('#q-'+a.id).textContent=state.add[a.id]||0);const L=lines(),E=enq();
- $('#f-sets').hidden=E;$('[name=dur][value=full]').parentNode.querySelector('small').textContent=E?'8 hours':'8 hours, 10% off';$('#noset').hidden=!E;$('#f-other').hidden=state.city!=='Other';$('#s-time').textContent=E?'Time':'Sets and time';
- $('#cs-fine').textContent=E?'Prices depend on the city and location. We reply with a plan and a quote.':'Sample rates before GST, for planning only. The studio team sends your final quote. A 50% advance confirms the slot.';
- if(!$('#obook').disabled)$('#obook').textContent=E?'Send enquiry':'Book this shoot';
- $('#cs-lines').innerHTML=(L.length?L:[[E?'Add crew, or describe the shoot in the brief':state.type==='custom'?'Brand films are quoted on the brief':'Pick a set to start',null]]).map(l=>`<div class="ln${l[1]==null&&!(E&&L.length)?' e':''}"><span>${esc(l[0])}</span><span>${l[1]==null?'':inr(l[1])}</span></div>`).join('');
- $('#cs-total').textContent=E?'On enquiry':state.type==='custom'&&!L.length?'On brief':inr(total());
+ $('#f-sets').hidden=E;$('[name=dur][value=full]').parentNode.querySelector('small').textContent=E?'8 hours':'8 hours, 10% off';$('#noset').hidden=!E;$('#adnote').hidden=!adf();$('#s-time').textContent=E?'Time':adf()?'Sets, if you need them, and time':'Sets and time';
+ $('#st-city').hidden=$('#st-type').hidden=$('#st-crew').hidden=solo();$$('#of .step:not([hidden]) h3 > b').forEach((b,i)=>b.textContent=i+1);
+ $('#cs-fine').textContent=E?'Delhi shoots are quoted per production. We reply with a plan and a quote.':'Sample rates before GST, for planning only. The studio team sends your final quote. A 50% advance confirms the slot.';
+ if(!$('#obook').disabled)$('#obook').textContent=bookLabel();
+ $('#cs-lines').innerHTML=(L.length?L:[[adf()?'Ad films are quoted on the brief':'Pick a set to start',null]]).map(l=>`<div class="ln${l[1]==null&&!(E&&L.length)?' e':''}"><span>${esc(l[0])}</span><span>${l[1]==null?'':inr(l[1])}</span></div>`).join('');
+ $('#cs-total').textContent=E?'On request':adf()&&!L.length?'On brief':inr(total());
  const dv=$('#o-date').value;$('#cs-date').textContent=dv?new Date(dv+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Date open';
  $('#wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(text())}`;
  try{localStorage.setItem('atr-order-3',JSON.stringify({...state,sets:[...state.sets]}))}catch(e){}}
-$('#of').addEventListener('change',e=>{const t=e.target;if(t.name==='city')state.city=t.value;if(t.name==='type'){applyPreset(t.value);return}if(t.name==='set'){t.checked?state.sets.add(t.value):state.sets.delete(t.value)}if(t.name==='dur')state.dur=t.value;render()});
+$('#of').addEventListener('change',e=>{const t=e.target;if(t.name==='mode'){state.mode=t.value;if(solo())state.city='Noida';sync()}if(t.name==='city')state.city=t.value;if(t.name==='type'){applyPreset(t.value);return}if(t.name==='set'){t.checked?state.sets.add(t.value):state.sets.delete(t.value)}if(t.name==='dur')state.dur=t.value;render()});
 $('#of').addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('o-'))render()});
 /* save booking to the server (MongoDB); WhatsApp stays as a backup */
 const api=async(url,body)=>{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(_){}if(!r.ok||!j.ok)throw new Error(j.error||'offline');return j};
 $('#of').addEventListener('submit',async e=>{e.preventDefault();const btn=$('#obook'),t=$('#toast'),v=id=>$(id).value.trim();
  if(!v('#o-name')||!v('#o-phone')){t.textContent='Add your name and number so we can confirm the slot.';return}
- if(state.city==='Other'&&!v('#o-city')){t.textContent='Tell us which city you are shooting in.';return}
- const E=enq(),T=TYPES.find(x=>x.id===state.type);btn.disabled=true;btn.textContent='Sending…';
- try{const j=await api('/api/bookings',{name:v('#o-name'),brand:v('#o-brand'),phone:v('#o-phone'),date:v('#o-date'),brief:v('#o-brief'),production:T.n,duration:DUR.find(x=>x.id===state.dur).n,city:cityName(),lines:lines().map(l=>({item:l[0],amount:l[1]||0})),estimate:E?0:total(),summary:text(),website:$('#o-hp').value});
-  t.textContent=E?`Enquiry received. Your reference is ${j.ref}. We will get back to you with a plan and a quote.`:`Booked. Your reference is ${j.ref}. We will call you within the hour, in studio hours.`;btn.textContent=E?'Sent ✓':'Booked ✓'}
- catch(err){t.textContent=(err.message&&err.message!=='offline'&&!/fetch/i.test(err.message)?err.message+' ':'')+'Could not send from here. Use Send on WhatsApp instead.';btn.disabled=false;btn.textContent=E?'Send enquiry':'Book this shoot'}});
+ if(solo()&&!state.sets.size){t.textContent='Pick at least one set to book the studio.';return}
+ const E=enq();btn.disabled=true;btn.textContent='Sending…';
+ try{const j=await api('/api/bookings',{name:v('#o-name'),brand:v('#o-brand'),phone:v('#o-phone'),date:v('#o-date'),brief:v('#o-brief'),production:prodName(),duration:DUR.find(x=>x.id===state.dur).n,city:cityName(),lines:lines().map(l=>({item:l[0],amount:l[1]||0})),estimate:E?0:total(),summary:text(),website:$('#o-hp').value});
+  t.textContent=E?`Request received. Your reference is ${j.ref}. We will get back to you with a plan and a quote.`:`Booked. Your reference is ${j.ref}. We will call you within the hour, in studio hours.`;btn.textContent=E?'Sent ✓':'Booked ✓'}
+ catch(err){t.textContent=(err.message&&err.message!=='offline'&&!/fetch/i.test(err.message)?err.message+' ':'')+'Could not send from here. Use Send on WhatsApp instead.';btn.disabled=false;btn.textContent=bookLabel()}});
 $('#f-add').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const a=ADD.find(x=>x.id===b.dataset.q);state.add[a.id]=Math.max(0,(state.add[a.id]||0)+(a.step||1)*+b.dataset.d);render()});
-$('#enqGo').addEventListener('click',()=>{if(!enq())state.city='Delhi';sync();render()});
+$('[data-city]').addEventListener('click',e=>{state.mode='full';state.city=e.currentTarget.dataset.city;sync();render()});
 const bookSet=id=>{state.city='Noida';state.sets=new Set([id]);sync();render()};
 $('#setAll').addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b)bookSet(b.dataset.book)});
 const copy=async(t,el)=>{try{await navigator.clipboard.writeText(t);el.textContent='Copied. Paste it into WhatsApp or email.'}catch(e){el.textContent='Copy was blocked here. Select the text and copy it by hand.'}};
 $('#copy').onclick=()=>copy(text(),$('#toast'));
 $('#wa').addEventListener('click',()=>{if(!$('#o-name').value.trim()||!$('#o-phone').value.trim())$('#toast').textContent='Add your name and number so we can confirm the slot.'});
-try{const s=JSON.parse(localStorage.getItem('atr-order-3')||'null');if(s&&s.type&&TYPES.some(t=>t.id===s.type))Object.assign(state,{city:PLACES.some(p=>p[0]===s.city)?s.city:'Noida',type:s.type,sets:new Set(s.sets||[]),dur:s.dur||'full',add:s.add||{}});else Object.assign(state,preset(TYPES[0]))}catch(e){Object.assign(state,preset(TYPES[0]))}
+try{const s=JSON.parse(localStorage.getItem('atr-order-3')||'null');if(s&&s.type&&TYPES.some(t=>t.id===s.type))Object.assign(state,{mode:s.mode==='studio'?'studio':'full',city:PLACES.some(p=>p[0]===s.city)?s.city:'Noida',type:s.type,sets:new Set(s.sets||[]),dur:s.dur||'full',add:s.add||{}});else Object.assign(state,preset(TYPES[0]))}catch(e){Object.assign(state,preset(TYPES[0]))}
 const td=new Date();$('#o-date').min=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
 sync();render();
 
 /* about */
 $('#cities').innerHTML=CITIES.map(c=>`<div class="ci ${c.st||''}"><p class="W">${esc(c.c)}</p><p class="cap">${c.st==='live'?'<span class="dot blink" style="display:inline-block"></span> ':''}${esc(c.t)}</p></div>`).join('');
-$('#p-city').innerHTML=CITIES.filter(c=>c.st!=='live').map(c=>`<option>${esc(c.c)}</option>`).join('')+'<option>Other</option>';
-const ptxt=()=>{const v=id=>$(id).value.trim()||'-';return `Studio partnership: Atraski Studios\nStudio: ${v('#p-name')}\nCity: ${v('#p-city')}\nSets: ${v('#p-sets')}\nArea: ${v('#p-area')} sq ft\nPhone: ${v('#p-phone')}\nLink: ${v('#p-link')}`};
-const pupd=()=>{$('#pwa').href=`https://wa.me/${WA}?text=${encodeURIComponent(ptxt())}`};
-$('#pf').addEventListener('input',pupd);$('#pf').addEventListener('change',pupd);pupd();
 $('#pf').addEventListener('submit',async e=>{e.preventDefault();const btn=$('#papply'),t=$('#ptoast'),v=id=>$(id).value.trim();
  if(!v('#p-name')||!v('#p-phone')){t.textContent='Add the studio name and a contact number.';return}
  btn.disabled=true;btn.textContent='Sending…';
- try{const j=await api('/api/partners',{studio:v('#p-name'),city:v('#p-city'),sets:v('#p-sets'),area:v('#p-area'),phone:v('#p-phone'),link:v('#p-link'),website:$('#p-hp').value});t.textContent=`Received. Reference ${j.ref}. We will be in touch within two working days.`;btn.textContent='Sent ✓'}
- catch(err){t.textContent='Could not send from here. Use Apply on WhatsApp instead.';btn.disabled=false;btn.textContent='Apply'}});
-$('#pcopy').onclick=()=>copy(ptxt(),$('#ptoast'));
+ try{const j=await api('/api/partners',{studio:v('#p-name'),city:v('#p-city'),phone:v('#p-phone'),link:v('#p-link'),website:$('#p-hp').value});t.textContent=`Received. Reference ${j.ref}. We will be in touch within two working days.`;btn.textContent='Sent ✓'}
+ catch(err){t.textContent='Could not send. Please try again in a few minutes.';btn.disabled=false;btn.textContent='Send'}});
 
 /* engagement layer */
 $('#brands').innerHTML=[...BRANDS,...BRANDS].map(b=>`<span>${esc(b)}</span>`).join('');
 const splitLines=h=>{h.innerHTML=h.innerHTML.split(/<br\s*\/?>/).map(l=>`<span class="lw"><span>${l}</span></span>`).join('');h.classList.add('sp')};
 $$('.screen h2.W, footer > .W').forEach(splitLines);
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-$$('.screen h2.W,.kick p,.ro,.pd,.ci,.manifesto,.own>*,.stat,footer > .W,.fcols>div').forEach(el=>{el.classList.add('rv');const i=[...el.parentNode.children].indexOf(el)%6;el.style.transitionDelay=(i*70)+'ms';rvIO.observe(el)});
+$$('.screen h2.W,.kick p,.ro,.pd,.ci,.manifesto,.stat,footer > .W,.fcols>div').forEach(el=>{el.classList.add('rv');const i=[...el.parentNode.children].indexOf(el)%6;el.style.transitionDelay=(i*70)+'ms';rvIO.observe(el)});
 const cIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cIO.unobserve(e.target);const el=e.target,to=+el.dataset.to,suf=el.dataset.suf;if(reduce){el.textContent=to+suf;return}const t0=performance.now();const f=now=>{const p=Math.min(1,(now-t0)/1500);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});
 $$('[data-to]').forEach(el=>{el.textContent='0'+el.dataset.suf;cIO.observe(el)});
 /* intro leader */
