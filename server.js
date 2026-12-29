@@ -5,6 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { MongoClient } from 'mongodb';
+import nodemailer from 'nodemailer';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
@@ -16,6 +17,18 @@ if (!MONGODB_URI) {
   console.error('MONGODB_URI is not set. Copy .env.example to .env and fill it in.');
   process.exit(1);
 }
+
+// Email alerts for new bookings. Only SMTP_PASS (the mailbox password) is needed; without it alerts stay off.
+const SMTP_HOST = process.env.SMTP_HOST || 'smtp.hostinger.com';
+const SMTP_PORT = Number(process.env.SMTP_PORT) || 465;
+const SMTP_USER = process.env.SMTP_USER || 'anish.dhar@atraski.com';
+const ALERT_TO = process.env.ALERT_TO || 'anish.dhar@atraski.com';
+const mailer = process.env.SMTP_PASS ? nodemailer.createTransport({
+  host: SMTP_HOST, port: SMTP_PORT, secure: SMTP_PORT === 465, requireTLS: SMTP_HOST !== '127.0.0.1',
+  auth: { user: SMTP_USER, pass: process.env.SMTP_PASS },
+  connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 20000,
+}) : null;
+let alerts = mailer ? 'checking' : 'off';
 
 const client = new MongoClient(MONGODB_URI, { serverSelectionTimeoutMS: 8000 });
 let db;
@@ -35,13 +48,20 @@ app.use((req, res, next) => {
   next();
 });
 
-// Simple in-memory rate limit for form posts: 10 per 10 minutes per IP
+// Simple in-memory rate limit for form posts, per 10 minutes: 10 per visitor.
+// Behind a CDN many visitors can share one proxy address, so that address gets a higher cap.
 const hits = new Map();
+const WINDOW = 10 * 60 * 1000;
+function over(key, max, now) {
+  const list = (hits.get(key) || []).filter(t => now - t < WINDOW);
+  if (list.length >= max) return true;
+  list.push(now); hits.set(key, list); return false;
+}
 function rateLimit(req, res, next) {
-  const now = Date.now(), win = 10 * 60 * 1000, max = 10;
-  const list = (hits.get(req.ip) || []).filter(t => now - t < win);
-  if (list.length >= max) return res.status(429).json({ ok: false, error: 'Too many requests. Try again in a few minutes.' });
-  list.push(now); hits.set(req.ip, list); next();
+  const now = Date.now();
+  const visitor = String(req.get('x-forwarded-for') || req.ip).split(',')[0].trim().slice(0, 60);
+  if (over('v:' + visitor, 10, now) || over('p:' + req.ip, 100, now)) return res.status(429).json({ ok: false, error: 'Too many requests. Try again in a few minutes.' });
+  next();
 }
 setInterval(() => { const now = Date.now(); for (const [k, v] of hits) if (!v.some(t => now - t < 600000)) hits.delete(k); }, 600000).unref();
 
@@ -52,7 +72,7 @@ const ref = prefix => `${prefix}-${new Date().toISOString().slice(2, 10).replace
 
 app.get('/api/health', async (req, res) => {
   if (!db) return res.status(503).json({ ok: false, db: 'connecting', error: lastDbError ? lastDbError.slice(0, 160) : undefined });
-  try { await db.command({ ping: 1 }); res.json({ ok: true, db: 'up' }); }
+  try { await db.command({ ping: 1 }); res.json({ ok: true, db: 'up', alerts }); }
   catch { res.status(503).json({ ok: false, db: 'down' }); }
 });
 
@@ -86,7 +106,7 @@ app.post('/api/bookings', rateLimit, async (req, res) => {
   doc.createdAt = new Date();
   doc.source = { ip: req.ip, ua: str(req.get('user-agent'), 300) };
   if (!db) return res.status(503).json({ ok: false, error: 'Could not save right now.' });
-  try { await db.collection('bookings').insertOne(doc); res.status(201).json({ ok: true, ref: doc.ref }); }
+  try { await db.collection('bookings').insertOne(doc); res.status(201).json({ ok: true, ref: doc.ref }); sendAlerts(); }
   catch (e) { console.error('booking insert failed', e); res.status(500).json({ ok: false, error: 'Could not save right now.' }); }
 });
 
@@ -100,9 +120,48 @@ app.post('/api/partners', rateLimit, async (req, res) => {
   if (!doc.studio || !phoneOk(doc.phone)) return res.status(400).json({ ok: false, error: 'Add the studio name and a valid phone number.' });
   doc.ref = ref('SP'); doc.status = 'new'; doc.createdAt = new Date();
   if (!db) return res.status(503).json({ ok: false, error: 'Could not save right now.' });
-  try { await db.collection('partners').insertOne(doc); res.status(201).json({ ok: true, ref: doc.ref }); }
+  try { await db.collection('partners').insertOne(doc); res.status(201).json({ ok: true, ref: doc.ref }); sendAlerts(); }
   catch (e) { console.error('partner insert failed', e); res.status(500).json({ ok: false, error: 'Could not save right now.' }); }
 });
+
+// Emails every submission from the last 7 days that has not been emailed yet. Runs after each
+// submission and every 10 minutes, so an email outage delays an alert instead of losing it.
+const oneLine = v => String(v || '').replace(/\s+/g, ' ').trim();
+function alertMail(kind, d) {
+  if (kind === 'partners') return {
+    subject: oneLine(`Studio partner: ${d.studio}, ${d.city} (${d.ref})`),
+    text: [`Reference: ${d.ref}`, `Studio: ${d.studio}`, `City: ${d.city}`, `Phone: ${d.phone}`, `Link: ${d.link || '-'}`].join('\n'),
+  };
+  return {
+    subject: oneLine(`${d.kind === 'enquiry' ? 'New enquiry' : 'New booking'}: ${d.production || 'Shoot'} for ${d.brand || d.name} (${d.ref})`),
+    text: [`Reference: ${d.ref}`, `Name: ${d.name}`, `Phone: ${d.phone}`, `Brand: ${d.brand || '-'}`, `Shoot date: ${d.date || 'flexible'}`, `City: ${d.city || '-'}`,
+      `Estimate: ${d.estimate ? 'Rs ' + d.estimate.toLocaleString('en-IN') : 'on request'}`, '', 'Full details as sent:', d.summary || d.brief || '-'].join('\n'),
+  };
+}
+let sending = false, again = false;
+async function sendAlerts() {
+  if (!mailer || !db) return;
+  if (sending) { again = true; return; }
+  sending = true;
+  try {
+    do {
+      again = false;
+      for (const kind of ['bookings', 'partners']) {
+        const due = await db.collection(kind).find({ alertedAt: { $exists: false }, createdAt: { $gt: new Date(Date.now() - 7 * 864e5) } }).sort({ createdAt: 1 }).limit(20).toArray();
+        for (const d of due) {
+          await mailer.sendMail({ from: { name: 'Atraski Studios website', address: SMTP_USER }, to: ALERT_TO, ...alertMail(kind, d) });
+          await db.collection(kind).updateOne({ _id: d._id }, { $set: { alertedAt: new Date() } });
+        }
+      }
+    } while (again);
+    alerts = 'on';
+  } catch (e) { alerts = 'error'; console.error('alert email failed:', e.message); }
+  finally { sending = false; }
+}
+if (mailer) {
+  mailer.verify().then(() => { alerts = 'on'; }, e => { alerts = 'error'; console.error('alert mailbox check failed:', e.message); });
+  setInterval(sendAlerts, WINDOW).unref();
+}
 
 // Admin: list latest submissions. Send header  Authorization: Bearer <ADMIN_TOKEN>
 function admin(req, res, next) {
@@ -129,7 +188,7 @@ app.use(express.static(path.join(__dirname, 'public'), {
     else res.set('Cache-Control', 'no-cache');
   },
 }));
-app.use((req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+app.use((req, res) => res.status(404).sendFile(path.join(__dirname, 'public', '404.html')));
 
 // Serve the site at once; connect to MongoDB in the background and keep retrying,
 // so a database outage never takes the whole site down.
@@ -145,6 +204,7 @@ async function connectDb(attempt = 1) {
     ]);
     db = d;
     lastDbError = '';
+    sendAlerts();
     console.log('MongoDB connected');
   } catch (e) {
     lastDbError = e.message;

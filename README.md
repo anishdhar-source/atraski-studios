@@ -10,6 +10,8 @@ The Atraski Studios site: a full-video showreel home page, the studio sets, a pr
   - `POST /api/partners`: saves a studio partner application (`SP-...`)
   - `GET /api/health`: shows whether the database is reachable
   - `GET /api/admin/bookings` and `GET /api/admin/partners`: the latest 200 submissions, with header `Authorization: Bearer <ADMIN_TOKEN>`
+- `/bookings` is a private page that lists bookings and partner applications. It asks for the `ADMIN_TOKEN`.
+- New bookings and partner applications are emailed to `ALERT_TO` once `SMTP_PASS` is set. Failed alerts are retried every 10 minutes for 7 days. `/api/health` shows `alerts` as `on`, `off`, `checking` or `error`.
 - Data goes into the `bookings` and `partners` collections of the `atraski` database.
 
 ## Run it locally
@@ -34,9 +36,9 @@ npm start              # http://localhost:3000
 Node.js apps need a Hostinger **Business** or **Cloud** web hosting plan, or a VPS. A Premium/Single shared plan only serves static files and cannot run the booking server.
 
 1. hPanel > **Websites** > **Add website** > **Node.js Apps** > **Import Git repository**, then connect GitHub and choose this repository and the `main` branch.
-2. Build settings: Node version 20 or newer, install command `npm install`, start command `npm start`, entry file `server.js`.
+2. Build settings: Node version 22, install command `npm install`, start command `npm start`, entry file `server.js`.
 3. **Environment variables**: add `MONGODB_URI`, `MONGODB_DB=atraski` and `ADMIN_TOKEN` (any random string of 32+ characters). Do not set `PORT`; Hostinger supplies it.
-4. Deploy, then open `https://your-domain/api/health`. It should show `{"ok":true,"db":"up"}`.
+4. Deploy, then open `https://your-domain/api/health`. It should show `"ok":true,"db":"up"`.
 5. Connect your domain and turn on SSL in hPanel.
 
 Every push to `main` redeploys the site.

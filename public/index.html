@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atraski Studios</title>
+<meta name="description" content="Production house in Delhi NCR. Fashion films, ad films, catalogue and product shoots, with built sets in Noida and backdrops in Delhi. Book your shoot online.">
+<link rel="canonical" href="https://atraskistudios.com/">
+<link rel="icon" type="image/png" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atraski Studios">
+<meta property="og:title" content="Atraski Studios: book your shoot">
+<meta property="og:description" content="Production house in Delhi NCR. Fashion films, ad films, catalogue and product shoots, with built sets in Noida and backdrops in Delhi. Book your shoot online.">
+<meta property="og:url" content="https://atraskistudios.com/">
+<meta property="og:image" content="https://atraskistudios.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Production company website for Atraski Studios in a black, full-bleed showreel style: a wall of moving film and photo tiles with small uppercase credits, giant overlaid welcome titles and a floating pill menu. Visitors watch the work, see Asind Studio in Noida (partner studio, run by Atraski) and the Delhi backdrop studio, meet ad film partner Azure Pictures, and book a full production or, in Noida, the studio only.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -455,7 +469,7 @@ const WORK=[
  {id:'az-set',title:'On the Zerqo set',type:'Behind the scenes',vid:'vid/az-set.mp4',fr:['p-az-set.jpg'],g:'9/5/16/13',m:'f',d:'Monitors up, lights warm, everyone watching the take. A day on the Zerqo brand film.',client:'Zerqo',by:'Azure Pictures',made:'Zerqo x Atraski, filmed by Azure Pictures',preset:'custom'},
  {id:'w-product',band:1,label:'Product, in motion',tri:[{v:'vid/pour.mp4',p:'p-pour.jpg'},{v:'vid/gel.mp4',p:'p-gel.jpg'},{v:'vid/roses.mp4',p:'p-roses.jpg'}],fr:['p-gel.jpg'],g:'16/1/20/13',go:'#produce'},
  {id:'as-green',title:'Emerald',type:'Fashion film',vid:'vid/as-green.mp4',fr:['p-as-green.jpg'],g:'20/1/27/5',m:'h',d:'An emerald sari with a silver border, caught mid-turn. Then the jewellery, up close.',client:'Asind Studio',by:'Asind Studio',made:'Shot at Asind Studio, Noida',preset:'fest'},
- {id:'az-match',title:'The final match',type:'Web series',vid:'vid/az-match.mp4',fr:['p-az-match.jpg'],g:'20/5/27/9',m:'h',d:'A vertical series about a world where an algorithm picks who you love. Made for StoryTV.',client:'StoryTV',by:'Azure Pictures',made:'Produced by Azure Pictures, our ad film partner',preset:'custom'},
+ {id:'as-gown',title:'Maroon, in daylight',type:'Fashion film',vid:'vid/as-gown.mp4',fr:['p-as-gown.jpg'],g:'20/5/27/9',m:'h',d:'A beaded maroon gown, a sheer scarf mid-swing and soft window light on the white steps.',client:'Asind Studio',by:'Asind Studio',made:'Shot at Asind Studio, Noida',preset:'fest'},
  {id:'coord',client:'Atraski Studios',title:'The orange co-ord',by:'Atraski Studios',vid:'vid/asind-coord.mp4',fr:['coord-poster.jpg'],g:'20/9/27/13',m:'f',type:'Fashion film',d:'One look, three sets: the cane chair, the stool and the plaster wall. A co-ord edit shot as stills and motion in a single studio day.',made:'Shot at Asind Studio, Noida',preset:'cat'},
  {id:'kozu-fridge',title:'Inside the fridge',type:'Launch film',vid:'vid/kozu-fridge.mp4',fr:['p-kozu-fridge.jpg'],g:'27/1/33/7',m:'f',d:'The camera sits in the fridge and waits. A colour-led film for a juice brand, from the first reach to the first sip.',client:'Kozu',by:'At Buzz by Atraski',made:'Creative by At Buzz, production by Atraski',preset:'creator'},
  {id:'as-kicks',title:'New kicks',type:'Fashion reel',vid:'vid/as-kicks.mp4',fr:['p-as-kicks.jpg'],g:'27/7/33/10',m:'h',d:'Washed denim, fresh sneakers and the niche wall. Shot in one corner of the studio.',client:'Asind Studio',by:'Asind Studio',made:'Shot at Asind Studio, Noida',preset:'cat'},
@@ -625,7 +639,7 @@ $('#of').addEventListener('submit',async e=>{e.preventDefault();if(brf()){$('#ma
  if(oth()&&!state.where){t.textContent='Tell us which city you want to shoot in.';$('#o-where').focus();return}
  const E=enq();btn.disabled=true;btn.textContent='Sending…';
  try{const j=await api('/api/bookings',{name:v('#o-name'),brand:v('#o-brand'),phone:v('#o-phone'),date:v('#o-date'),brief:v('#o-brief'),production:prodName(),duration:DUR.find(x=>x.id===state.dur).n,city:cityName(),lines:lines().map(l=>({item:l[0],amount:l[1]||0})),estimate:E?0:total(),summary:text(),website:$('#o-hp').value});
-  t.textContent=E?`Request received. Your reference is ${j.ref}. We will get back to you with a plan and a quote.`:`Booked. Your reference is ${j.ref}. We will call you within the hour, in studio hours.`;btn.textContent=E?'Sent ✓':'Booked ✓'}
+  t.textContent=E?`Request received. Your reference is ${j.ref}. We will get back to you with a plan and a quote.`:`Request received. Your reference is ${j.ref}. We will call you to confirm the slot, Mon to Sat, 10 to 6.`;btn.textContent='Sent ✓'}
  catch(err){t.textContent=(err.message&&err.message!=='offline'&&!/fetch/i.test(err.message)?err.message+' ':'')+`Please email it to ${MAIL} instead.`;btn.disabled=false;btn.textContent=bookLabel()}});
 $('#f-add').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const a=ADD.find(x=>x.id===b.dataset.q);state.add[a.id]=Math.max(0,(state.add[a.id]||0)+(a.step||1)*+b.dataset.d);render()});
 $$('[data-city]').forEach(a=>a.addEventListener('click',()=>{state.mode='full';state.city=a.dataset.city;sync();render()}));
